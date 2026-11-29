@@ -28,6 +28,40 @@
     "output_tokens": 10980,
     "api_call_count": 20
   },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_01D1QeY8JLGipg6PG2V6tuQx",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "pr-description:pr-description"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "6433c6e3bb6a",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 251,
+        "end": 252,
+        "entry_ids": [
+          "a72052b5-b2f2-4f08-8aac-e6f348e0763c"
+        ],
+        "tool_use_id": "toolu_01D1QeY8JLGipg6PG2V6tuQx"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01D1QeY8JLGipg6PG2V6tuQx"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: pr-description:pr-description",
+        "default_collapsed": true
+      }
+    }
+  ],
   "session_metrics": {
     "turn_count": 3
   },
