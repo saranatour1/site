@@ -1,0 +1,18 @@
+turn this svg into the icon of my site
+
+<pasted_content id="828f">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 220 640 520" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="t">
+  <title id="t">Cat outline traced from the window photo</title>
+  <path d="M375.5 700 C375.5 699.5 377.8 718 375.5 697 C373.2 676 363.3 608.8 361.5 574 C359.7 539.2 370 530.2 364.5 488 C359 445.8 333.2 353.8 328.5 321 C323.8 288.2 331.6 296.6 336 291.5 C340.4 286.4 344.8 287 355 290.5 C365.2 294 372.7 295.7 397 312.5 C421.3 329.3 469.7 375.5 501 391.5 C532.3 407.5 555 409.8 585 408.5 C615 407.2 647.7 403.2 681 383.5 C714.3 363.8 758.3 310.8 785 290.5 C811.7 270.2 828.1 263.8 841 261.5 C853.9 259.2 861.1 252.9 862.5 277 C863.9 301.1 849.7 357 849.5 406 C849.3 455 856.2 528 861.5 571 C866.8 614 874.8 643 881.5 664 C888.2 685 898.2 691 901.5 697 C904.8 703 901.5 699.5 901.5 700"/>
+</svg>
+</pasted_content id="828f">
+
+use my site colors too
+
+---
+
+like just change the stroke color, and don't change the background?
+
+---
+
+Keep it as is
