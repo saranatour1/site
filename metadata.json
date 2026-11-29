@@ -1,0 +1,41 @@
+{
+  "cli_version": "0.11.3",
+  "checkpoint_id": "01M8M0KDJSY244DBKG8QSCJXYF",
+  "strategy": "manual-commit",
+  "branch": "article-page-cleanup",
+  "checkpoints_count": 4,
+  "files_touched": [
+    "src/components/Icons/Close.astro",
+    "src/components/Icons/Headphones.astro",
+    "src/components/Icons/Minus.astro",
+    "src/components/Icons/Pause.astro",
+    "src/components/Icons/Play.astro",
+    "src/components/Icons/Plus.astro",
+    "src/components/Icons/SkipBack.astro",
+    "src/components/Icons/SkipForward.astro",
+    "src/components/Icons/Volume.astro",
+    "src/components/Icons/VolumeMuted.astro",
+    "src/components/articles/AudioVersionSwitch.astro",
+    "src/components/articles/ListenButton.astro",
+    "src/components/articles/NarrationPlayer.astro",
+    "src/components/articles/TimingRecorder.astro",
+    "src/lib/narration.ts",
+    "src/pages/articles/[slug].astro"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 278,
+    "cache_creation_tokens": 302684,
+    "cache_read_tokens": 25655576,
+    "output_tokens": 101953,
+    "api_call_count": 122
+  }
+}
