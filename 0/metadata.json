@@ -1,0 +1,83 @@
+{
+  "cli_version": "0.11.3",
+  "checkpoint_id": "01M8VC6A2PG04VT2WVHJAD90CN",
+  "session_id": "e9c943f7-1211-4564-8c93-86e591efe54b",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-02T12:38:09.419075Z",
+  "branch": "cat-favicon",
+  "checkpoints_count": 2,
+  "save_step_count": 3,
+  "files_touched": [
+    "src/components/ui/WobbleCard.astro",
+    "src/pages/articles/[slug].astro"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "65fee873255f",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 92,
+    "cache_creation_tokens": 85825,
+    "cache_read_tokens": 4928963,
+    "output_tokens": 22597,
+    "api_call_count": 40
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_01D1QeY8JLGipg6PG2V6tuQx",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "pr-description:pr-description"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "6433c6e3bb6a",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 251,
+        "end": 252,
+        "entry_ids": [
+          "a72052b5-b2f2-4f08-8aac-e6f348e0763c"
+        ],
+        "tool_use_id": "toolu_01D1QeY8JLGipg6PG2V6tuQx"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01D1QeY8JLGipg6PG2V6tuQx"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: pr-description:pr-description",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 5
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    },
+    {
+      "checkpoint_number": 3,
+      "user_lines_added": 274,
+      "user_lines_removed": 0,
+      "agent_lines_added": 1,
+      "agent_lines_removed": 1,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84,
+        "skills/writing-plans/SKILL.md": 171
+      }
+    }
+  ]
+}
