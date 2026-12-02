@@ -4,8 +4,10 @@ import LinkedIn from "./components/Icons/LinkedIn.astro";
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 // Place any global data in this file.
 // You can import this data from anywhere in your site by using the `import` keyword.
-export const SITE_TITLE = "Sara Natour's Personal website";
-export const SITE_DESCRIPTION = "The personal Website of Sara Natour.";
+// The home page's title and description, which Google shows as the search result's title and snippet.
+export const SITE_TITLE = "Sara Natour | Full-stack Developer, TypeScript & Convex";
+export const SITE_DESCRIPTION =
+  "Sara Natour is a full-stack developer and electrical engineer who helps startups ship web apps with TypeScript and Convex, and builds AI agents into products.";
 
 type SocialLink = {
   url: string;

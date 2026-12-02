@@ -6,7 +6,10 @@ import { socialLinks } from "../consts";
 const email = socialLinks.find((r) => r["label"]==="email");
 ---
 
-<Layout title="Services" description="Services offered by Sara Natour">
+<Layout
+  title="Full-stack & AI Agent Development Services | Sara Natour"
+  description="Remote full-stack development, testing, and AI agent integration for startups, mostly with TypeScript and Convex, plus Arduino and ESP electronics design."
+>
   <main class="w-full max-w-200 mx-auto flex flex-col gap-4">
     <header class="flex flex-col items-center gap-4 rounded-2xl border border-blue-1 px-10 py-16 text-center max-sm:px-5 max-sm:py-12">
       <p class="text-sm text-[#6b6860]">Latest update: Aug 16</p>
@@ -26,7 +29,7 @@ const email = socialLinks.find((r) => r["label"]==="email");
       <p class="leading-relaxed text-[#4a4843]">
         I am an Electrical Engineering graduate, and I work on making electronics designs with Arduino, ESPs, microcontrollers, and write and design the code for you. I have experience in Eagle, Flux, and other design apps.
       </p>
-      <p class="leading-relaxed text-[#4a4843]">I also do wood designs as a hobby, a beginner gardner. My favorite companies are Bunkie and ICON.</p>
+      <p class="leading-relaxed text-[#4a4843]">I also do wood designs as a hobby, a beginner gardener. My favorite companies are Bunkie and ICON.</p>
     </section>
 
     {email?.url && (

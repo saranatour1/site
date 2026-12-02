@@ -11,10 +11,10 @@ const description = "Articles by Sara Natour on building for the web, Convex, AI
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Blog",
-  "@id": new URL("/articles#blog", Astro.site),
+  "@id": new URL("/articles/#blog", Astro.site),
   name: "Articles by Sara Natour",
   description,
-  url: new URL("/articles", Astro.site),
+  url: new URL("/articles/", Astro.site),
   inLanguage: "en",
   author: { "@type": "Person", name: "Sara Natour", url: Astro.site },
   blogPost: articles.map(({ id, data }) => ({
@@ -22,7 +22,7 @@ const jsonLd = {
     headline: data.title,
     description: data.description,
     datePublished: data.pubDate.toISOString(),
-    url: new URL(`/articles/${id}`, Astro.site),
+    url: new URL(`/articles/${id}/`, Astro.site),
   })),
 };
 // Shown under the heading when set.
@@ -49,7 +49,7 @@ const intro = "Building for the web, Convex, AI agents, and whatever else I'm fi
           <article class="flex flex-col gap-2 border-t border-black-1/10 py-6 last:pb-0">
             <ArticleMeta article={article} class="text-sm" />
             <h3 class="text-[28px] leading-tight" transition:name={`article-title-${article.id}`}>
-              <a href={`/articles/${article.id}`} class="transition-colors hover:text-blue-1">{article.data.title}</a>
+              <a href={`/articles/${article.id}/`} class="transition-colors hover:text-blue-1">{article.data.title}</a>
             </h3>
             <p class="text-[17px] leading-normal text-[#4a4843]" transition:name={`article-description-${article.id}`}>{article.data.description}</p>
           </article>

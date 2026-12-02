@@ -1,10 +1,11 @@
 ---
 const routes = [
   ["home", "/"],
-  ["services", `/services`],
-  ["articles", `/articles`],
+  ["services", "/services/"],
+  ["articles", "/articles/"],
 ];
-const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+// Pages are served with a trailing slash (trailingSlash: "always"); add one in case a request lacks it.
+const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
 const { wide = false } = Astro.props;
 ---
 

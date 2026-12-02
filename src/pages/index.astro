@@ -10,8 +10,18 @@ import Contact from "../components/sections/Contact.astro";
 import TechStack from "../components/sections/TechStack.astro";
 import avatar from "../assets/avatar.jpg";
 
-// Tells Google this site belongs to the Sara Natour behind these profiles, not one of the others with the name.
-const jsonLd = {
+// WebSite gives search results the site name "Sara Natour" instead of the bare domain.
+// ProfilePage tells Google this site belongs to the Sara Natour behind these profiles, not one of the others with the name.
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": new URL("/#website", Astro.site),
+  name: "Sara Natour",
+  alternateName: "saranatour.dev",
+  url: Astro.site,
+  inLanguage: "en",
+  publisher: { "@id": new URL("/#person", Astro.site) },
+}, {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   mainEntity: {
@@ -24,7 +34,7 @@ const jsonLd = {
     image: new URL(avatar.src, Astro.site),
     sameAs: socialLinks.filter(({ label }) => label !== "email").map(({ url }) => url),
   },
-};
+}];
 ---
 <Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
   <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
