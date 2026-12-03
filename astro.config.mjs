@@ -1,14 +1,20 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { appendFile, readFile, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from "@tailwindcss/vite";
 import TurndownService from 'turndown';
 
+let site;
 // Writes a .md twin next to each built page; worker.ts serves it for Accept: text/markdown.
 const markdownPages = {
   name: 'markdown-pages',
   hooks: {
+    'astro:config:done': ({ config }) => {
+      site = config.site;
+    },
     'astro:build:done': async ({ dir, pages }) => {
+      // Search engines can crawl the .md twins too; a canonical header points them at the HTML page instead.
+      const canonicalHeaders = [];
       const turndown = new TurndownService({ headingStyle: 'atx' }).remove(['svg', 'style', 'script']);
       // Every img is a decorative icon. A rule, because remove() loses to turndown's built-in img rule.
       turndown.addRule('noImages', { filter: 'img', replacement: () => '' });
@@ -30,7 +36,9 @@ const markdownPages = {
         // Flexbox spaces the contact links in HTML; in text they'd run together.
         const body = turndown.turndown(main).replaceAll(')[', ') [');
         await writeFile(new URL(file, dir), `${frontmatter}\n\n${body}\n`);
+        canonicalHeaders.push(`/${file}\n  Link: <${new URL(pathname, site)}>; rel="canonical"`);
       }
+      await appendFile(new URL('_headers', dir), `\n${canonicalHeaders.join('\n\n')}\n`);
     },
   },
 };
@@ -38,6 +46,8 @@ const markdownPages = {
 // https://astro.build/config
 export default defineConfig({
   site: 'https://saranatour.dev/',
+  // Cloudflare serves pages at /path/ and 307-redirects /path to it, so links and canonicals use the slash form.
+  trailingSlash: 'always',
   integrations: [sitemap(), markdownPages],
 
   vite: {

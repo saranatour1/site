@@ -20,10 +20,10 @@ const email = socialLinks.find(({ label }) => label === "email")?.url;
       <section aria-labelledby="more-articles" class="flex flex-col gap-2 rounded-2xl border border-blue-1 p-5">
         <div class="flex items-baseline justify-between gap-3">
           <h2 id="more-articles" class="text-lg">More articles</h2>
-          <a href="/articles" class="text-sm text-blue-1 hover:underline">View all</a>
+          <a href="/articles/" class="text-sm text-blue-1 hover:underline">View all</a>
         </div>
         {more.map((other) => (
-          <a href={`/articles/${other.id}`} class="flex min-h-11 items-center gap-3 border-t border-black-1/10 py-3 transition-colors hover:text-blue-1">
+          <a href={`/articles/${other.id}/`} class="flex min-h-11 items-center gap-3 border-t border-black-1/10 py-3 transition-colors hover:text-blue-1">
             <span class="flex min-w-0 flex-1 flex-col gap-1">
               <span class="leading-snug">{other.data.title}</span>
               <span class="text-[13px] text-[#6b6860]">

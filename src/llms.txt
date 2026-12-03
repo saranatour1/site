@@ -9,9 +9,9 @@ Sara Natour is a full-stack developer specializing in TypeScript and Convex, hel
 
 ## Pages
 - [Home](https://saranatour.dev/): About, experience, skills, tech stack, projects, contact.
-- [Services](https://saranatour.dev/services): What she does, and what she is looking for.
-- [Articles](https://saranatour.dev/articles): Articles. [RSS](https://saranatour.dev/rss.xml).
-- [Privacy](https://saranatour.dev/privacy): Analytics and privacy policy.
+- [Services](https://saranatour.dev/services/): What she does, and what she is looking for.
+- [Articles](https://saranatour.dev/articles/): Articles. [RSS](https://saranatour.dev/rss.xml).
+- [Privacy](https://saranatour.dev/privacy/): Analytics and privacy policy.
 
 ## Experience
 - Independent Contractor (Freelance), April 2024 - present: full-stack web apps with React, Next.js, and Convex; open source contributor. Client projects include Sirdab and Markets.
