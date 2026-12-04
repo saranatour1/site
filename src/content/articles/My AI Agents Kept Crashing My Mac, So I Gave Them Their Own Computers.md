@@ -1,6 +1,6 @@
 ---
 title: My AI Agents Kept Crashing My Mac, So I Gave Them Their Own Computers.
-description: TODO
+description: How I moved my AI agents off my Mac and into short-lived cloud environments, with Convex, Cloudflare, 1Password and a bit of Capy.
 pubDate: 2026-12-04
 tags: [AI agents, cloud environments]
 draft: false
@@ -70,7 +70,7 @@ In my experience minimal permissions is fine for your agents on cloudflare (come
 - Recommended to set an end date 
 - Save that token in 1Password 
 
-And Then, I also would recommend setting up a cloudflare worker at this point and adding convex deploy keys to it, and from there save the `CONVEX_DEPLOY_KEY` to your preview and production environments, please note that the `VITE_CONVEX_URL` will automatically be set through the permissions above. Make sure to toggle the secret on that variable or use cloudflare's secret store to keep it secured under build variables.
+And Then, I also would recommend setting up a cloudflare worker at this point and adding convex deploy keys to it, and from there save the `CONVEX_DEPLOY_KEY` to your preview and production environments, please note that the `CUSTOM_CONVEX_URL` (or `VITE_CONVEX_URL` if you leave out `--cmd-url-env-var-name`) will automatically be set through the permissions above. Make sure to toggle the secret on that variable or use cloudflare's secret store to keep it secured under build variables.
 and use these commands for build and deploy 
 ```bash
 # Build, to customize the url name, you can do it without
@@ -114,7 +114,7 @@ I find Capy better if you care about using multiple models, and for the cloud pr
 Convex and cloudflare have a bunch of tooling/skills for AI, in my opinion they may be enough for you but [Agent Mode](https://docs.convex.dev/cli/agent-mode) and [Agent plugins](https://docs.convex.dev/ai/convex-plugins) are enough to generate good decent code. If you care about adding more skills and making your codebase more pretty looking I made a few skills for myself that I think are pretty good:
 - Code organization skill: Inspired by [Ian's code organization pattern](https://github.com/ianmacartney/code-organization-pattern) you can find them here: https://gist.github.com/saranatour1/316e74b7e92a274f0d4a578cd2e78f75
 
-And Pstack by Lauren Tan is not that bad too! do these things to your liking not 
+And [Pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan is not that bad too! Do these things to your liking, not mine.
 
 ### Key Takeaways 
 - Don't buy multiple software subscriptions to do the same thing, get just one and figure out if that's what you need. 
