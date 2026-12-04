@@ -1,7 +1,9 @@
 ---
 // The "date • N minute read • share logos" line above an article's title,
 // on the article page and in the list.
+import DevTo from "../Icons/DevTo.astro";
 import LinkedIn from "../Icons/LinkedIn.astro";
+import Medium from "../Icons/Medium.astro";
 import X from "../Icons/X.astro";
 import { longDate, readingMinutes, type Article } from "../../lib/articles";
 
@@ -12,7 +14,12 @@ interface Props {
 
 const { article, class: className } = Astro.props;
 const { pubDate, shared } = article.data;
-const names = { linkedin: "LinkedIn", x: "X" };
+const platforms = {
+  linkedin: { name: "LinkedIn", Icon: LinkedIn, size: 22, class: "text-[#0a66c2]" },
+  x: { name: "X", Icon: X, size: 18, class: "text-black-1" },
+  devto: { name: "DEV", Icon: DevTo, size: 20, class: "text-black-1" },
+  medium: { name: "Medium", Icon: Medium, size: 16, class: "text-black-1" },
+};
 ---
 
 <p class:list={["m-0 flex flex-wrap items-center gap-2 text-[#6b6860]", className]}>
@@ -24,15 +31,14 @@ const names = { linkedin: "LinkedIn", x: "X" };
       <>
         <span aria-hidden="true">•</span>
         <span class="inline-flex items-center gap-0.5">
-          {shared.map(({ platform, url }) => (
-            <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${names[platform]} post`} class="grid size-7 place-items-center rounded-md hover:bg-black-1/5">
-              {platform === "linkedin" ? (
-                <LinkedIn size={22} class="text-[#0a66c2]" />
-              ) : (
-                <X size={18} class="text-black-1" />
-              )}
-            </a>
-          ))}
+          {shared.map(({ platform, url }) => {
+            const { name, Icon, size, class: iconClass } = platforms[platform];
+            return (
+              <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${name} post`} class="grid size-7 place-items-center rounded-md hover:bg-black-1/5">
+                <Icon size={size} class={iconClass} />
+              </a>
+            );
+          })}
         </span>
       </>
     )

@@ -26,7 +26,7 @@ draft: true
 Write the article here in Markdown.
 ```
 
-Optional: where you posted it. Each entry shows as a logo next to the date, linking to the post (supported: `linkedin`, `x`):
+Optional: where you posted it. Each entry shows as a logo next to the date, linking to the post (supported: `linkedin`, `x`, `devto`, `medium`):
 
 ```md
 shared:
