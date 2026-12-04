@@ -1,5 +1,5 @@
 ---
-title: My AI Agents Kept Crashing My Mac, So I Gave Them Their Own Computers.
+title: My AI Agents Kept Crashing My Mac, So I Gave Them Their Own Computers
 description: How I moved my AI agents off my Mac and into short-lived cloud environments, with Convex, Cloudflare, 1Password and a bit of Capy.
 pubDate: 2026-12-04
 tags: [AI agents, cloud environments]
