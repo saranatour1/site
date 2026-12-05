@@ -99,7 +99,7 @@ I usually use 1Password environments when I'm locally developing and don't want 
 
 How it works, is you have to download the 1Password app, connect the CLI, and then import your .env file once to 1Password environment, then you can mount it to the destination you want and just work with it!
 
-Find more information here -> https://www.1password.dev/environments/local-env-file
+Find more information here → https://www.1password.dev/environments/local-env-file
 
 ## (optional) How I use Capy
 
