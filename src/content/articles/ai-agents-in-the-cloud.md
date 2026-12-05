@@ -112,7 +112,7 @@ I find Capy better if you care about using multiple models, and for the cloud pr
 
 ## Funzies
 Convex and cloudflare have a bunch of tooling/skills for AI, in my opinion they may be enough for you but [Agent Mode](https://docs.convex.dev/cli/agent-mode) and [Agent plugins](https://docs.convex.dev/ai/convex-plugins) are enough to generate good decent code. If you care about adding more skills and making your codebase more pretty looking I made a few skills for myself that I think are pretty good:
-- Code organization skill: Inspired by [Ian's code organization pattern](https://github.com/ianmacartney/code-organization-pattern) you can find them here: https://gist.github.com/saranatour1/316e74b7e92a274f0d4a578cd2e78f75
+- Code organization skill: Inspired by [Ian's code organization pattern](https://github.com/ianmacartney/code-organization-pattern) you can find them here: [the gist](https://gist.github.com/saranatour1/316e74b7e92a274f0d4a578cd2e78f75)
 
 And [Pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan is not that bad too! Do these things to your liking, not mine.
 
