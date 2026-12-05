@@ -10,7 +10,7 @@ draft: false
 
 ### Slam Ideas
 
-Put your ideas on a board and get them criticized, anonymously, by a person or by Jev. Who is it for: If a lot of people are needed to vote on something, and you don't feel like using a coin then this is for you. built on convex.
+Put your ideas on a board and get them criticized, anonymously, by a person or by Jev. Who is it for: If a lot of people are needed to vote on something, and you don't feel like using a coin then this is for you. built on Convex.
 
 <div class="my-8 grid gap-4 sm:grid-cols-2 [&_img]:my-0">
 <a href="https://github.com/saranatour1/slam"><img src="https://opengraph.githubassets.com/1/saranatour1/slam" alt="GitHub preview of the slam repo" width="1200" height="600" loading="lazy"></a>
@@ -47,7 +47,7 @@ Which Convex region is closest to you?
 
 ### Story Time
 
-A personal scrapbook and journal. Built on convex :) 
+A personal scrapbook and journal. Built on Convex :) 
 
 <div class="my-8 grid gap-4 sm:grid-cols-2 [&_img]:my-0">
 <a href="https://github.com/saranatour1/Story-time"><img src="https://opengraph.githubassets.com/1/saranatour1/Story-time" alt="GitHub preview of the Story-time repo" width="1200" height="600" loading="lazy"></a>
@@ -85,7 +85,7 @@ Hides promoted, unwanted ads from your Facebook, LinkedIn and YouTube feeds. (I 
 
 ### Listening Lounge
 
-If you miss every convex event like I do, this one's for you. 
+If you miss every Convex event like I do, this one's for you. 
 <div class="my-8 grid gap-4 sm:grid-cols-2 [&_img]:my-0">
 <a href="https://github.com/saranatour1/listening-lounge"><img src="https://opengraph.githubassets.com/1/saranatour1/listening-lounge" alt="GitHub preview of the listening-lounge repo" width="1200" height="600" loading="lazy"></a>
 <a href="https://impressive-frog-993.eu-west-1.convex.site/"><img src="https://impressive-frog-993.eu-west-1.convex.site/og.png" alt="Preview of the live Listening Lounge site" width="1200" height="630" loading="lazy"></a>
@@ -116,7 +116,7 @@ Mostly, for me. draft your ideas in here.
 
 ### Matilda
 
-She's just an AI. The assistant that actually calls you. Powered by convex! 
+She's just an AI. The assistant that actually calls you. Powered by Convex! 
 
 <div class="my-8 grid gap-4 sm:grid-cols-2 [&_img]:my-0">
 <a href="https://github.com/saranatour1/Matlida"><img src="https://opengraph.githubassets.com/1/saranatour1/Matlida" alt="GitHub preview of the Matlida repo" width="1200" height="600" loading="lazy"></a>
@@ -127,7 +127,7 @@ She's just an AI. The assistant that actually calls you. Powered by convex!
 
 ### Job Tracking Helper
 
-How I accidentally scraped the internet, and crashed the job market. Powered by convex + Tanstack start + cloudflare. 
+How I accidentally scraped the internet, and crashed the job market. Powered by Convex + TanStack Start + Cloudflare. 
 
 [![GitHub preview of the job-tracking-helper repo](https://opengraph.githubassets.com/1/saranatour1/job-tracking-helper)](https://github.com/saranatour1/job-tracking-helper)
 
@@ -146,7 +146,7 @@ An open-source meetings app built on Convex and Cloudflare RealtimeKit.
 
 ### This site
 
-Keeping track of my things. You're on it. scores 100 on lighthouse :D 
+Keeping track of my things. You're on it. scores 100 on Lighthouse :D 
 
 <div class="my-8 grid gap-4 sm:grid-cols-2 [&_img]:my-0">
 <a href="https://github.com/saranatour1/site"><img src="https://opengraph.githubassets.com/1/saranatour1/site" alt="GitHub preview of the site repo" width="1200" height="600" loading="lazy"></a>
@@ -159,7 +159,7 @@ Keeping track of my things. You're on it. scores 100 on lighthouse :D
 
 ### Feedback Loop
 
-Still being built, use linq convex component 
+Still being built, use linq Convex component 
 
 [![GitHub preview of the feedback-loop repo](https://opengraph.githubassets.com/1/saranatour1/feedback-loop)](https://github.com/saranatour1/feedback-loop)
 
