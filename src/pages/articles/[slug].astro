@@ -31,7 +31,8 @@ const more = articles.filter((other) => other.id !== article.id).slice(0, 3);
       </div>
     </div>
   </header>
-  <article class="prose prose-xl prose-neutral max-w-none pt-12 max-sm:prose-lg prose-headings:font-normal prose-headings:text-black-1 prose-a:text-blue-text prose-a:underline-offset-4 prose-blockquote:border-blue-1 prose-blockquote:font-normal prose-blockquote:text-black-1 prose-pre:rounded-2xl prose-pre:bg-black-1 prose-img:mx-auto prose-img:rounded-2xl prose-figcaption:text-center prose-figcaption:text-[#6b6860]">
+  {/* wrap-anywhere: long bare URLs break onto the next line instead of widening the page on mobile. Code blocks still scroll. */}
+  <article class="prose prose-xl prose-neutral max-w-none pt-12 wrap-anywhere max-sm:prose-lgprose-headings:font-normal prose-headings:text-black-1 prose-a:text-blue-text prose-a:underline-offset-4 prose-blockquote:border-blue-1 prose-blockquote:font-normal prose-blockquote:text-black-1 prose-pre:rounded-2xl prose-pre:bg-black-1 prose-img:mx-auto prose-img:rounded-2xl prose-figcaption:text-center prose-figcaption:text-[#6b6860]">
     <Content />
   </article>
 </ArticleLayout>
