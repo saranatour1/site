@@ -1,0 +1,30 @@
+---
+// Links the newest articles from the homepage, so readers and search engines reach them in one click.
+import CardWrapper from "../CardWrapper.astro";
+import ChevronRight from "../Icons/ChevronRight.astro";
+import ArticleMeta from "../articles/ArticleMeta.astro";
+import { getArticles } from "../../lib/articles";
+
+const articles = (await getArticles()).slice(0, 3);
+---
+{articles.length > 0 && (
+  <div class="w-full max-w-200 mt-4">
+    <CardWrapper className="py-10 flex flex-col gap-3">
+      <h2 class="text-2xl">Latest articles</h2>
+      <ul class="flex flex-col">
+        {articles.map((article) => (
+          <li class="flex flex-col gap-1 border-t border-black-1/10 py-4 first:border-t-0 first:pt-0">
+            <ArticleMeta article={article} class="text-sm" />
+            <h3 class="text-lg leading-snug">
+              <a href={`/articles/${article.id}/`} class="transition-colors hover:text-blue-1">{article.data.title}</a>
+            </h3>
+          </li>
+        ))}
+      </ul>
+      <a href="/articles/" class="inline-flex min-h-11 items-center gap-1 self-start text-blue-1 underline underline-offset-4">
+        All articles
+        <ChevronRight />
+      </a>
+    </CardWrapper>
+  </div>
+)}
