@@ -1,8 +1,25 @@
-import { appendFile, readFile, writeFile } from 'node:fs/promises';
+import { appendFile, readdir, readFile, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from "@tailwindcss/vite";
 import TurndownService from 'turndown';
+
+// Sitemap <lastmod> for each published article: updatedDate, else pubDate.
+// The config can't call getCollection, so this reads the frontmatter keys directly.
+const articlesDir = new URL('./src/content/articles/', import.meta.url);
+const articleDates = new Map();
+for (const file of (await readdir(articlesDir)).filter((name) => name.endsWith('.md'))) {
+  const frontmatter = (await readFile(new URL(file, articlesDir), 'utf8')).match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+  const field = (key) => frontmatter.match(new RegExp(`^${key}:\\s*["']?([^"'\\n]+)`, 'm'))?.[1];
+  if (field('draft') === 'true') continue;
+  articleDates.set(`/articles/${file.slice(0, -'.md'.length)}/`, new Date(field('updatedDate') ?? field('pubDate')));
+}
+// The homepage and /articles/ list the newest articles, so they change when one is published.
+if (articleDates.size > 0) {
+  const newestArticle = new Date(Math.max(...articleDates.values()));
+  articleDates.set('/', newestArticle);
+  articleDates.set('/articles/', newestArticle);
+}
 
 let site;
 // Writes a .md twin next to each built page; worker.ts serves it for Accept: text/markdown.
@@ -48,7 +65,16 @@ export default defineConfig({
   site: 'https://saranatour.dev/',
   // Cloudflare serves pages at /path/ and 307-redirects /path to it, so links and canonicals use the slash form.
   trailingSlash: 'always',
-  integrations: [sitemap(), markdownPages],
+  integrations: [
+    sitemap({
+      serialize(item) {
+        const date = articleDates.get(new URL(item.url).pathname);
+        if (date) item.lastmod = date.toISOString();
+        return item;
+      },
+    }),
+    markdownPages,
+  ],
 
   vite: {
     plugins: [tailwindcss()]
