@@ -1,0 +1,76 @@
+{
+  "cli_version": "0.11.3",
+  "checkpoint_id": "01M98EW3WP5SHKWS5H06V46MM2",
+  "session_id": "324a645e-633e-4157-877f-94782f16ee02",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-07T14:35:09.252842Z",
+  "branch": "seo-improvements",
+  "checkpoints_count": 4,
+  "save_step_count": 4,
+  "files_touched": [
+    "src/components/ui/WobbleCard.astro"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "09e6d8954d94",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 80,
+    "cache_creation_tokens": 131081,
+    "cache_read_tokens": 4200222,
+    "output_tokens": 17779,
+    "api_call_count": 37
+  },
+  "session_metrics": {
+    "turn_count": 4
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 338,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84,
+        "CLAUDE.md": 5,
+        "skills/writing-plans/SKILL.md": 171,
+        "src/components/ui/WobbleCard.astro": 59
+      }
+    },
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 103,
+      "user_lines_removed": 0,
+      "agent_lines_added": 235,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84
+      }
+    },
+    {
+      "checkpoint_number": 3,
+      "user_lines_added": 103,
+      "user_lines_removed": 0,
+      "agent_lines_added": 235,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84
+      }
+    },
+    {
+      "checkpoint_number": 4,
+      "user_lines_added": 103,
+      "user_lines_removed": 0,
+      "agent_lines_added": 235,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84
+      }
+    }
+  ]
+}

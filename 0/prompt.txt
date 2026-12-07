@@ -1,0 +1,25 @@
+Background (from the session that started this one):
+The site (Astro, deployed on Cloudflare Workers, repo saranatour1/site) has articles in `src/content/articles/*.md`. Each article can list where it was also posted via a `shared` array of `{ platform, url }`, rendered as small logos next to the publish date. Only LinkedIn and X are allowed today. The author is about to cross-post the article at `/articles/ai-agents-in-the-cloud/` (PR #96, still open) to dev.to and Medium with canonical links back to the site, and will want to link those copies from the article page afterwards. This is a separate code change from that article PR.
+
+Task:
+Let articles list dev.to and Medium copies in their `shared` frontmatter, shown as logos next to the date like LinkedIn and X are today.
+
+- `src/content.config.ts`: the `shared` field's `platform` is `z.enum(["linkedin", "x"])`. Add `"devto"` and `"medium"`.
+- `src/components/articles/ArticleMeta.astro`: it has a `names` map (`{ linkedin: "LinkedIn", x: "X" }`) and picks an icon per platform from `src/components/Icons/` (e.g. `LinkedIn.astro`). Add names ("DEV", "Medium") and icon components for both, matching the existing icons' size/props/colour style. Use the official simple marks (e.g. from Simple Icons) as inline SVG.
+- If `src/components/BaseHead.astro` or the article JSON-LD uses `shared` (e.g. for `sameAs`), make sure the new platforms flow through there too.
+
+Done when: `pnpm run build` passes (use pnpm, not npm), an article with `shared: [{ platform: devto, url: ... }, { platform: medium, url: ... }]` shows both logos linking out (check in the dev server, then revert any test frontmatter), and the change is on its own branch with a PR to `main`. Do not touch any article content in this PR; per the repo's CLAUDE.md each article goes in its own PR.
+
+Shared notes folder for this group of sessions (outside the repo; read siblings' notes there, leave hand-over notes or large findings there instead of pasting them into messages): /Users/saranatour/Library/Application Support/Claude/side-session-notes/local_37f692ff-7058-4ce8-9eeb-3d031a0fbc97
+
+---
+
+pr
+
+---
+
+i\m sharing my article to dev to?
+
+---
+
+do i copy my article details to dev to as well?
