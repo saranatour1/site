@@ -1,0 +1,79 @@
+{
+  "cli_version": "0.11.3",
+  "checkpoint_id": "01M98HVCPR7SQRWMRX2BSTQMWD",
+  "session_id": "d46fda6d-3fbd-4c59-a0c4-0ebbd33c8fea",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-07T15:27:11.656481Z",
+  "branch": "sitemap-dates-homepage-articles",
+  "checkpoints_count": 2,
+  "save_step_count": 2,
+  "files_touched": [
+    "astro.config.mjs",
+    "src/components/sections/LatestArticles.astro",
+    "src/pages/index.astro"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "ce3d43756705",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 58,
+    "cache_creation_tokens": 157671,
+    "cache_read_tokens": 3353591,
+    "output_tokens": 21987,
+    "api_call_count": 26
+  },
+  "session_metrics": {
+    "turn_count": 2
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-07T15:27:11.626973Z",
+    "agent_lines": 60,
+    "agent_removed": 2,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 60,
+    "total_lines_changed": 62,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 338,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84,
+        "CLAUDE.md": 5,
+        "skills/writing-plans/SKILL.md": 171,
+        "src/components/ui/WobbleCard.astro": 59
+      }
+    },
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 103,
+      "user_lines_removed": 0,
+      "agent_lines_added": 235,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84
+      }
+    },
+    {
+      "checkpoint_number": 3,
+      "user_lines_added": 103,
+      "user_lines_removed": 0,
+      "agent_lines_added": 295,
+      "agent_lines_removed": 2,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84
+      }
+    }
+  ]
+}

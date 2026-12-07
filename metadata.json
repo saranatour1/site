@@ -1,0 +1,28 @@
+{
+  "cli_version": "0.11.3",
+  "checkpoint_id": "01M98HVCPR7SQRWMRX2BSTQMWD",
+  "strategy": "manual-commit",
+  "branch": "sitemap-dates-homepage-articles",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "astro.config.mjs",
+    "src/components/sections/LatestArticles.astro",
+    "src/pages/index.astro"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 58,
+    "cache_creation_tokens": 157671,
+    "cache_read_tokens": 3353591,
+    "output_tokens": 21987,
+    "api_call_count": 26
+  }
+}
