@@ -1,0 +1,14 @@
+Background (from the session that started this one):
+The site (Astro on Cloudflare Workers, repo saranatour1/site) publishes articles from `src/content/articles/*.md` and has a hand-written RSS feed at `/rss.xml` with only a one-line description per item. The author wants to cross-post articles to dev.to, whose RSS import ("Publishing to DEV Community from RSS", with "Mark the RSS source as canonical URL") can pull posts in as drafts automatically, but only if the feed carries the full article content. Canonical tags on the site already work correctly.
+
+Task:
+Make `src/pages/rss.xml.js` include each article's full rendered HTML in its feed items, so feed readers and dev.to's RSS import get the whole article, not only the description.
+
+- Today each `<item>` has only title, link, guid, description and pubDate. The file deliberately avoids the `@astrojs/rss` dependency ("a handful of fields isn't worth it"), so keep it hand-written unless adding full content makes the dependency clearly worth it. Say which you chose and why.
+- Add `<content:encoded><![CDATA[...]]></content:encoded>` with the `xmlns:content="http://purl.org/rss/1.0/modules/content/"` namespace on `<rss>`. Render the Markdown body to HTML (Astro's container API, or `marked`/`markdown-it` over `article.body`; pick what renders the same as the article page). Escape any `]]>` inside the HTML.
+- Relative URLs (images under `src/assets`, internal links) must become absolute `https://saranatour.dev/...` URLs, because feed readers have no base URL.
+- Keep excluding drafts.
+
+Done when: `pnpm run build` passes (use pnpm, not npm), `dist/rss.xml` validates as RSS 2.0 (e.g. the W3C feed validator on the built file), and each item carries the full article with working absolute image and link URLs. Do this on its own branch and open a PR to `main`. Do not edit article files; per the repo's CLAUDE.md each article goes in its own PR, and do not add an Articles section to `src/llms.txt` (it is generated).
+
+Shared notes folder for this group of sessions (outside the repo; read siblings' notes there, leave hand-over notes or large findings there instead of pasting them into messages): /Users/saranatour/Library/Application Support/Claude/side-session-notes/local_37f692ff-7058-4ce8-9eeb-3d031a0fbc97
