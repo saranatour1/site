@@ -9,10 +9,13 @@ import TurndownService from 'turndown';
 const articlesDir = new URL('./src/content/articles/', import.meta.url);
 const articleDates = new Map();
 for (const file of (await readdir(articlesDir)).filter((name) => name.endsWith('.md'))) {
-  const frontmatter = (await readFile(new URL(file, articlesDir), 'utf8')).match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
-  const field = (key) => frontmatter.match(new RegExp(`^${key}:\\s*["']?([^"'\\n]+)`, 'm'))?.[1];
+  const source = (await readFile(new URL(file, articlesDir), 'utf8')).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  const frontmatter = source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+  const field = (key) => frontmatter.match(new RegExp(`^${key}:\\s*["']?([^"'\\n]+)`, 'm'))?.[1].trim();
   if (field('draft') === 'true') continue;
-  articleDates.set(`/articles/${file.slice(0, -'.md'.length)}/`, new Date(field('updatedDate') ?? field('pubDate')));
+  const date = new Date(field('updatedDate') ?? field('pubDate') ?? NaN);
+  if (Number.isNaN(date.getTime())) continue;
+  articleDates.set(`/articles/${file.slice(0, -'.md'.length)}/`, date);
 }
 // The homepage and /articles/ list the newest articles, so they change when one is published.
 if (articleDates.size > 0) {
