@@ -36,6 +36,12 @@ shared:
     url: https://x.com/.../status/...
 ```
 
+Optional: a square image for the link preview card. It sits on the right of the card, and the title and description narrow to make room. The path is relative to the `.md` file, like other images:
+
+```md
+ogIcon: ../../assets/articles/my-icon.png
+```
+
 Images go in `src/assets/articles/` and are linked with a relative path, so the build optimizes them. For a centered photo with a caption, wrap it like this (the blank lines matter):
 
 ```md
