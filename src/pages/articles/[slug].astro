@@ -36,3 +36,28 @@ const more = articles.filter((other) => other.id !== article.id).slice(0, 3);
     <Content />
   </article>
 </ArticleLayout>
+
+<script>
+  // X post embeds: an article can include X's <blockquote class="twitter-tweet"> markup.
+  // A <script> inside the markdown only runs on a full page load, not after a ClientRouter
+  // navigation, so widgets.js is loaded here and asked to rescan on every page load.
+  const widgetsUrl = "https://platform.x.com/widgets.js";
+  let widgetsRequested = false;
+
+  document.addEventListener("astro:page-load", () => {
+    if (!document.querySelector("blockquote.twitter-tweet")) return;
+    const twttr = (window as Window & { twttr?: { widgets?: { load: () => void } } }).twttr;
+    if (twttr?.widgets) {
+      twttr.widgets.load();
+      return;
+    }
+    // Still loading: widgets.js scans the page itself once it runs.
+    if (widgetsRequested) return;
+    widgetsRequested = true;
+    const script = document.createElement("script");
+    script.src = widgetsUrl;
+    script.async = true;
+    script.charset = "utf-8";
+    document.head.append(script);
+  });
+</script>
