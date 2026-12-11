@@ -15,6 +15,8 @@ export const collections = {
       tags: z.array(z.string()).default([]),
       // where the article was posted, shown as logos next to the date
       shared: z.array(z.object({ platform: z.enum(["linkedin", "x", "devto", "medium"]), url: z.url() })).default([]),
+      // a square image shown on the article's OG card, relative to the .md file
+      ogIcon: z.string().optional(),
       // drafts show in `astro dev` only
       draft: z.boolean().default(false),
     }),

@@ -1,6 +1,7 @@
 // Builds the Open Graph cards at build time, in the homepage's look: cream ground, a teal rounded frame,
 // Recoleta. satori lays them out as SVG, sharp turns it into PNG.
 import { readFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import satori from "satori";
 import sharp from "sharp";
 import { readingMinutes, type Article } from "./articles";
@@ -77,25 +78,39 @@ export const siteOgImage = (height: number) =>
     height,
   );
 
-/** An article's 1200x630 card. */
+/** An article's 1200x630 card. With `ogIcon` set, the image sits on the right and the title and description narrow to make room. */
 export async function articleOgImage(article: Article): Promise<ArrayBuffer> {
-  const { title, description, pubDate } = article.data;
+  const { title, description, pubDate, ogIcon } = article.data;
   const date = pubDate.toLocaleDateString("en", { dateStyle: "medium" });
+  // Through sharp, so any format the build can read ends up as a PNG satori can draw.
+  const icon: Node[] = ogIcon
+    ? [{
+        type: "img",
+        props: {
+          src: `data:image/png;base64,${(await sharp(join(dirname(article.filePath!), ogIcon)).png().toBuffer()).toString("base64")}`,
+          width: 300,
+          height: 300,
+          // Centered in the frame's 546px inner height.
+          style: { position: "absolute", top: 123, right: 72 },
+        },
+      }]
+    : [];
 
   return png(
-    card(630, { flexDirection: "column", padding: "60px 80px 56px" }, [
+    card(630, { position: "relative", flexDirection: "column", padding: "60px 80px 56px" }, [
       el("div", { fontSize: 26, color: muted }, clip(`saranatour.dev/articles/${article.id}`, 64)),
       el(
         "div",
-        { marginTop: 28, maxWidth: 880, fontSize: title.length > 40 ? 56 : 76, lineHeight: 1.05, letterSpacing: -0.8 },
+        { marginTop: 28, maxWidth: icon.length ? 600 : 880, fontSize: title.length > 40 || icon.length ? 56 : 76, lineHeight: 1.05, letterSpacing: -0.8 },
         clip(title, 80),
       ),
-      el("div", { marginTop: 24, maxWidth: 820, fontSize: 28, lineHeight: 1.4, color: body }, clip(description, 110)),
+      el("div", { marginTop: 24, maxWidth: icon.length ? 600 : 820, fontSize: 28, lineHeight: 1.4, color: body }, clip(description, 110)),
       el("div", { flexGrow: 1 }),
       el("div", { display: "flex", gap: 16, fontSize: 26 }, [
         el("div", {}, "Sara Natour"),
         el("div", { color: muted }, `${date} · ${readingMinutes(article)} min read`),
       ]),
+      ...icon,
     ]),
     630,
   );
