@@ -10,12 +10,13 @@ draft: false
 I tweeted the other day a vague post on making voice agents with convex. The reality is that you can make any type of agent you want, without the hassle of making too much bloat or breaking your back over it.
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">just saying https://t.co/tvQxiE5Nm7</p>&mdash; Sara (@_sarant) <a href="https://x.com/_sarant/status/2130016688972153040?ref_src=twsrc%5Etfw">December 7, 2026</a></blockquote>
-<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
 
 
 In this article, we'll be diving deep into how we can make an AI agent with convex, implementing voice agents (live, transcribe, sending voice over), rate limits (5-hour and weekly limits, or credits), image to text, image generation, generating code, and so much more. A fun one to implement is sub-agents!
 
 We'll be diving a bit deeper into the inner workings of [Matilda](https://github.com/saranatour1/Matlida), which by the way I didn't know there's already a movie called that, it was just pure coincidence!
+
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Everyone&#39;s building AI assistants.@bot and @muse are cool but can they actually physically call you? <br><br>Honoring @photonhq + @convex components<br><br>Meet Matilda my AI assistant who can actually do so many things, except for peeling a head of garlic really fast. 👇🧵 https://t.co/FNc5P2aCSJ</p>&mdash; Sara (@_sarant) <a href="https://x.com/_sarant/status/2113685696170823686?ref_src=twsrc%5Etfw">October 23, 2026</a></blockquote>
 
 ---
 
