@@ -1,5 +1,5 @@
 ---
-title: Writing voice agents with Convex | A look inside Matilda
+title: "Writing voice agents with Convex: A look inside Matilda"
 description: How I built Matilda, an AI assistant that actually calls you, and what voice agents taught me.
 pubDate: 2026-12-10
 tags: [voice agents, AI agents, Convex]
