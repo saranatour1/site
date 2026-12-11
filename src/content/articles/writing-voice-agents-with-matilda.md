@@ -4,7 +4,7 @@ description: How I built Matilda, an AI assistant that actually calls you, and w
 pubDate: 2026-12-10
 tags: [voice agents, AI agents, Convex]
 ogIcon: ../../assets/articles/matilda.png
-draft: true
+draft: false
 ---
 
 I tweeted the other day a vague post on making voice agents with convex. The reality is that you can make any type of agent you want, without the hassle of making too much bloat or breaking your back over it.
