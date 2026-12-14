@@ -81,7 +81,7 @@ Free & Starter is $0 a month, and Starter pays as you go once you pass the free 
 
 | What | Free & Starter | Professional |
 | --- | --- | --- |
-| Function calls | 1M included, then $2.20 per 1M | 25M included, then $2 per 1M |
+| Function calls | 1M included, then $2.20 per 1M | 25M included, then $1 per 1M |
 | Action compute | 20 GB-hours included, then $0.33 per GB-hour | 250 GB-hours included, then $0.30 per GB-hour |
 | Database storage | 0.5 GB included, then $0.22 per GB | 50 GB included, then $0.20 per GB |
 | File storage | 1 GB included, then $0.033 per GB | 100 GB included, then $0.03 per GB |
