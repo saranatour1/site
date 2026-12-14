@@ -12,13 +12,10 @@ Calls run on Cloudflare RealtimeKit, and everything else runs on Convex. Both gi
 
 ### Cloudflare RealtimeKit
 
-| What | Included per month | After that |
-| --- | --- | --- |
-| Audio and video, per person | 10,000 minutes | $0.002 a minute |
-| Audio only, per person | 10,000 minutes | $0.0005 a minute |
-| Recording | 100 minutes | $0.01 a minute |
-| Recording, audio only | 100 minutes | $0.003 a minute |
-| Transcripts and summaries | 10,000 Workers AI Neurons a day | Workers AI rates |
+| What | Included per month |
+| --- | --- |
+| Call minutes | 10,000 |
+| Transcripts | 10,000 |
 
 Source: [RealtimeKit pricing](https://developers.cloudflare.com/realtime/realtimekit/platform/pricing/), as of Dec 13, 2026.
 
