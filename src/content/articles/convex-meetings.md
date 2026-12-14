@@ -1,0 +1,96 @@
+---
+title: "Can your Agent join meetings without problems? Here's how to simplify the scope."
+description: How I built Convex Meetings, an open-source meetings app on Convex and Cloudflare RealtimeKit.
+pubDate: 2026-12-14
+tags: [Convex, Cloudflare, RealtimeKit, AI agents]
+draft: true
+---
+
+## Pricing breakdown
+
+Calls run on Cloudflare RealtimeKit, and everything else runs on Convex. Both give you free usage every month before they charge anything.
+
+### Cloudflare RealtimeKit
+
+| What | Included per month | After that |
+| --- | --- | --- |
+| Audio and video, per person | 10,000 minutes | $0.002 a minute |
+| Audio only, per person | 10,000 minutes | $0.0005 a minute |
+| Recording | 100 minutes | $0.01 a minute |
+| Recording, audio only | 100 minutes | $0.003 a minute |
+| Transcripts and summaries | 10,000 Workers AI Neurons a day | Workers AI rates |
+
+Source: [RealtimeKit pricing](https://developers.cloudflare.com/realtime/realtimekit/platform/pricing/), as of Dec 13, 2026.
+
+### Convex
+
+Free & Starter is $0 a month, and Starter pays as you go once you pass the free usage. Professional is $25 per developer a month. Jev moderation goes through the Convex AI Gateway, which needs Starter or Professional and costs the same as OpenRouter.
+
+| What | Free & Starter | Professional |
+| --- | --- | --- |
+| Function calls | 1M included, then $2.20 per 1M | 25M included, then $2 per 1M |
+| Action compute | 20 GB-hours included, then $0.33 per GB-hour | 250 GB-hours included, then $0.30 per GB-hour |
+| Database storage | 0.5 GB included, then $0.22 per GB | 50 GB included, then $0.20 per GB |
+| File storage | 1 GB included, then $0.033 per GB | 100 GB included, then $0.03 per GB |
+| Database I/O | 1 GB included, then $0.22 per GB | 50 GB included, then $0.20 per GB |
+| Data egress | 1 GB included, then $0.132 per GB | 50 GB included, then $0.12 per GB |
+
+Prices are for US East; other regions cost 1.3x. Source: [Convex pricing](https://www.convex.dev/pricing), as of Dec 13, 2026.
+
+---
+
+Convex Meetings is a very old project, about two years old. Back then I wanted to try Cloudflare's RealtimeKit, but it was still in beta, and we weren't that interested in agents at that point, so the idea got brushed off.
+
+The motivation was simple. I wanted an open-source app that lets people call each other without being held back by their network, because networks can be a pain in the ass. Cloudflare has servers everywhere in the world, so it can send each person to the one closest to them, and the call feels like it's running on your own device, as if everyone is in the same conference room as you.
+
+I've had so many problems with Zoom and Google Meet lagging for no clear reason. I won't say that never happened with Convex Meetings, but it was way better.
+
+There are other options like Cal.com, but every one of them limits how many meetings you can have or how long each one can run, which is really, really annoying. RealtimeKit's pricing is in the table at the top, and for me it's worth it. I already pay $5 to $20 a month for Cloudflare for my personal projects, my site and a few CRMs I self-host, so it's nice to have this around when I want a quick meeting.
+
+One thing I'll admit it's missing is custom backgrounds and noise removal. I think they could be easy to build, but I'm not sure yet how that would play out.
+
+It also comes with some moderation in public rooms, done with Jev 1.14, which is a very interesting model. Every request to the model has zero data retention (ZDR) turned on. Transcripts are handled by Cloudflare, which is fine.
+
+Before you say anything like: Oh, why didn't you use convex? Calls are not meant to be used in a database.
+
+Here's how we did it.
+
+## What Convex Meetings is
+
+_A short tour: schedule across time zones, call in the browser, keep the recap, bring people in. Screenshots of the home page, the calendar and a call fit here._
+
+## The stack
+
+_Convex for the data and backend functions, TanStack Start on Cloudflare Workers for the web app, Cloudflare RealtimeKit for audio and video. Convex owns every meeting, chat and recap; RealtimeKit only carries the call._
+
+## Scheduling across time zones
+
+_Find a time, each meeting's own time zone, and calendar invites sent through your Cloudflare email component on a workpool._
+
+## Calls in the browser
+
+_RealtimeKit presets, the webhook that tracks who is in the call, ringing a teammate, and meetings that end two minutes after the call empties._
+
+## Drawing on screen shares
+
+_Excalidraw-style marks synced as Convex rows, undo and redo, and saved snapshots on the recap._
+
+## Recaps
+
+_Summary, transcript in Convex storage, recordings in R2, and when each person joined and left._
+
+## Guests, roles and access
+
+_Guests without accounts, roles and permissions, invite links, domain join, and the passkey step after Google or GitHub sign-in._
+
+## Public rooms and moderation
+
+_Rooms anyone can enter, the waiting room, slow mode, and Jev checks through the Convex AI Gateway with strikes and bans._
+
+## AI agents in calls
+
+_Agents like Claude join through a guest link as watchers, read the live transcript and chat, and show up with their app icon._
+
+## Wrapping up
+
+_Takeaway, links to convex-meetings.stream and the GitHub repo, and a question for replies._
