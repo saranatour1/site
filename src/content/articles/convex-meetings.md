@@ -26,6 +26,8 @@ Here's how we did it.
 
 _A short tour: schedule across time zones, call in the browser, keep the recap, bring people in. Screenshots of the home page, the calendar and a call fit here._
 
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Meetings should feel snappy, almost as if they were local.<br><br>I built this neat Meetings website on top of convex + cloudflare + Tanstack start to make that happen, because I deserve better mhm-mhm. <br><br>Oh And you can add your humans to meetings https://t.co/4HvvjwVRGS</p>&mdash; Sara (@_sarant) <a href="https://x.com/_sarant/status/2123140463494398403?ref_src=twsrc%5Etfw">November 18, 2026</a></blockquote>
+
 ## The stack
 
 _Convex for the data and backend functions, TanStack Start on Cloudflare Workers for the web app, Cloudflare RealtimeKit for audio and video. Convex owns every meeting, chat and recap; RealtimeKit only carries the call._
