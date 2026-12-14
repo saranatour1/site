@@ -6,43 +6,13 @@ tags: [Convex, Cloudflare, RealtimeKit, AI agents]
 draft: true
 ---
 
-## Pricing breakdown
-
-Calls run on Cloudflare RealtimeKit, and everything else runs on Convex. Both give you free usage every month before they charge anything.
-
-### Cloudflare RealtimeKit
-
-| What | Included per month |
-| --- | --- |
-| Call minutes | 10,000 |
-| Transcripts | 10,000 |
-
-Source: [RealtimeKit pricing](https://developers.cloudflare.com/realtime/realtimekit/platform/pricing/), as of Dec 13, 2026.
-
-### Convex
-
-Free & Starter is $0 a month, and Starter pays as you go once you pass the free usage. Professional is $25 per developer a month. Jev moderation goes through the Convex AI Gateway, which needs Starter or Professional and costs the same as OpenRouter.
-
-| What | Free & Starter | Professional |
-| --- | --- | --- |
-| Function calls | 1M included, then $2.20 per 1M | 25M included, then $2 per 1M |
-| Action compute | 20 GB-hours included, then $0.33 per GB-hour | 250 GB-hours included, then $0.30 per GB-hour |
-| Database storage | 0.5 GB included, then $0.22 per GB | 50 GB included, then $0.20 per GB |
-| File storage | 1 GB included, then $0.033 per GB | 100 GB included, then $0.03 per GB |
-| Database I/O | 1 GB included, then $0.22 per GB | 50 GB included, then $0.20 per GB |
-| Data egress | 1 GB included, then $0.132 per GB | 50 GB included, then $0.12 per GB |
-
-Prices are for US East; other regions cost 1.3x. Source: [Convex pricing](https://www.convex.dev/pricing), as of Dec 13, 2026.
-
----
-
 Convex Meetings is a very old project, about two years old. Back then I wanted to try Cloudflare's RealtimeKit, but it was still in beta, and we weren't that interested in agents at that point, so the idea got brushed off.
 
 The motivation was simple. I wanted an open-source app that lets people call each other without being held back by their network, because networks can be a pain in the ass. Cloudflare has servers everywhere in the world, so it can send each person to the one closest to them, and the call feels like it's running on your own device, as if everyone is in the same conference room as you.
 
 I've had so many problems with Zoom and Google Meet lagging for no clear reason. I won't say that never happened with Convex Meetings, but it was way better.
 
-There are other options like Cal.com, but every one of them limits how many meetings you can have or how long each one can run, which is really, really annoying. RealtimeKit's pricing is in the table at the top, and for me it's worth it. I already pay $5 to $20 a month for Cloudflare for my personal projects, my site and a few CRMs I self-host, so it's nice to have this around when I want a quick meeting.
+There are other options like Cal.com, but every one of them limits how many meetings you can have or how long each one can run, which is really, really annoying. RealtimeKit's pricing is in the table at the bottom, and for me it's worth it. I already pay $5 to $20 a month for Cloudflare for my personal projects, my site and a few CRMs I self-host, so it's nice to have this around when I want a quick meeting.
 
 One thing I'll admit it's missing is custom backgrounds and noise removal. I think they could be easy to build, but I'm not sure yet how that would play out.
 
@@ -91,3 +61,31 @@ _Agents like Claude join through a guest link as watchers, read the live transcr
 ## Wrapping up
 
 _Takeaway, links to convex-meetings.stream and the GitHub repo, and a question for replies._
+
+## Pricing breakdown
+
+Calls run on Cloudflare RealtimeKit, and everything else runs on Convex. Both give you free usage every month before they charge anything.
+
+### Cloudflare RealtimeKit
+
+| What | Included per month |
+| --- | --- |
+| Call minutes | 10,000 |
+| Transcripts | 10,000 |
+
+Source: [RealtimeKit pricing](https://developers.cloudflare.com/realtime/realtimekit/platform/pricing/), as of Dec 13, 2026.
+
+### Convex
+
+Free & Starter is $0 a month, and Starter pays as you go once you pass the free usage. Professional is $25 per developer a month. Jev moderation goes through the Convex AI Gateway, which needs Starter or Professional and costs the same as OpenRouter.
+
+| What | Free & Starter | Professional |
+| --- | --- | --- |
+| Function calls | 1M included, then $2.20 per 1M | 25M included, then $2 per 1M |
+| Action compute | 20 GB-hours included, then $0.33 per GB-hour | 250 GB-hours included, then $0.30 per GB-hour |
+| Database storage | 0.5 GB included, then $0.22 per GB | 50 GB included, then $0.20 per GB |
+| File storage | 1 GB included, then $0.033 per GB | 100 GB included, then $0.03 per GB |
+| Database I/O | 1 GB included, then $0.22 per GB | 50 GB included, then $0.20 per GB |
+| Data egress | 1 GB included, then $0.132 per GB | 50 GB included, then $0.12 per GB |
+
+Prices are for US East; other regions cost 1.3x. Source: [Convex pricing](https://www.convex.dev/pricing), as of Dec 13, 2026.
