@@ -30,11 +30,26 @@ _A short tour: schedule across time zones, call in the browser, keep the recap, 
 
 ## The stack
 
-_Convex for the data and backend functions, TanStack Start on Cloudflare Workers for the web app, Cloudflare RealtimeKit for audio and video. Convex owns every meeting, chat and recap; RealtimeKit only carries the call._
+| Part | What runs it |
+| --- | --- |
+| Data and backend functions | Convex |
+| Web app | TanStack Start on Cloudflare Workers |
+| Audio and video | Cloudflare RealtimeKit |
+
+_Convex owns every meeting, chat and recap; RealtimeKit only carries the call._
 
 ## Scheduling across time zones
 
 _Find a time, each meeting's own time zone, and calendar invites sent through your Cloudflare email component on a workpool._
+
+Two tools split the time work. Luxon does the math: on the Convex side it checks that a time zone is a real IANA zone, turns a meeting's time in its own zone into an exact moment, works out repeating meetings, and writes the times in calendar invites and emails. Intl does the showing in the browser: it reads your time zone from the browser, and the calendar formats every time with Intl.DateTimeFormat, so you get a 12- or 24-hour clock depending on your locale.
+
+What that looks like for the person:
+
+- **Invites and emails:** the time is written in the meeting's own zone with its offset, like "Tue, Dec 15 at 13:10 GMT+2".
+- **Calendar:** it opens in your browser's time zone, and you can add more zones beside it.
+- **Find a time:** each person's row uses their own zone. If their profile zone and the zone their browser last reported don't match, the row says "Time zone not confirmed", and tapping it shows what your time would be for them in each zone.
+- **Repeating meetings:** if a slot moves on someone's clock between one week and the next, like after a daylight saving change, Find a time lists who it changes for.
 
 ## Calls in the browser
 
