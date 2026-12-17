@@ -175,7 +175,13 @@ You can bring your own AI agent into a call, as long as it can use a browser. It
 
 ## Wrapping up
 
-_Takeaway, links to convex-meetings.stream and the GitHub repo, and a question for replies._
+So what did we learn from this project? Mostly that you can do pretty much anything with Convex, as long as you know how to glue things together.
+
+This project leans on Convex components: the workpool, the rate limiter, R2, and the Cloudflare email component I released. Convex Auth 2.0 handles sign-in. Using Cloudflare’s RealtimeKit with Convex was easy, and the app feels smooth. Simple things that are native to the browser go a long way too, like Intl.DateTimeFormat for times, and the user agent to tell AI agents apart from the people using the app.
+
+There’s also moderation with Jev, especially in public rooms, because people love to put their own weird things into chats and names, and who knows, this might get abused. Jev checks chat messages, guest names and video in public rooms.
+
+You’re welcome to try it out at [convex-meetings.stream](https://convex-meetings.stream). Better yet, [fork it on GitHub](https://github.com/saranatour1/convex-meetings) and change it so it matches your own requirements.
 
 ## Pricing breakdown
 
