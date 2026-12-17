@@ -145,6 +145,8 @@ _Excalidraw-style marks synced as Convex rows, undo and redo, and saved snapshot
 
 _Summary, transcript in Convex storage, recordings in R2, and when each person joined and left._
 
+![A meeting recap: the summary, the chat and the transcript](../../assets/articles/convex-meetings/recap-scroll.gif)
+
 ## Guests, roles and access
 
 _Guests without accounts, roles and permissions, invite links, domain join, and the passkey step after Google or GitHub sign-in._
