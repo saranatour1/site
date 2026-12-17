@@ -77,6 +77,10 @@ Three workpools keep slow work off the request:
 
 _Diagram goes here: a request queues a job, the workpool runs it, and the result lands back in Convex._
 
+### Emails through Cloudflare
+
+Emails go out through my own Convex component, [@sarant/cloudflare-email-component](https://www.npmjs.com/package/@sarant/cloudflare-email-component), which sends them with Cloudflare’s Email Sending API. It runs on the email workpool, so sending never holds up the request. To use it, you need a Cloudflare account ID, an API token with the Email Sending: Edit permission, and a from address on a domain you’ve added to Cloudflare. Invite emails stop at 2,700 a month, to stay inside Cloudflare’s free usage.
+
 ### Rate limiter
 
 Convex's rate limiter component guards anything people could spam: chat, reactions, joins, invites, rings and drawing strokes. Most limits are token buckets, so short bursts are fine. Creating meetings is a fixed window of 10 a day per person.
@@ -158,6 +162,8 @@ _Rooms anyone can enter, the waiting room, slow mode, and Jev checks through the
 ## AI agents in calls
 
 _Agents like Claude join through a guest link as watchers, read the live transcript and chat, and show up with their app icon._
+
+You can bring your own AI agent into a call, as long as it can use a browser. It joins through the meeting’s guest link with Watch only, so it needs no camera or mic, and it reads the live transcript and the chat as plain text. That’s enough for it to take notes or transcribe the meeting.
 
 ![An AI agent joining the call, shown in the People list](../../assets/articles/convex-meetings/ai-agent-joins.png)
 
