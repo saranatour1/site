@@ -161,6 +161,8 @@ _Agents like Claude join through a guest link as watchers, read the live transcr
 
 ![The AI agent inside the call](../../assets/articles/convex-meetings/ai-agent-in-call.png)
 
+![The meeting chat with the AI agent's reply](../../assets/articles/convex-meetings/ai-agent-meeting-chat.png)
+
 ![The AI agent's own chat after it joined the call](../../assets/articles/convex-meetings/ai-agent-chat.png)
 
 ## Wrapping up
