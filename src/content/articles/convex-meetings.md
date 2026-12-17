@@ -112,9 +112,11 @@ What that looks like for the person:
 
 ![Scheduling a meeting with two time zones side by side](../../assets/articles/convex-meetings/scheduling-two-time-zones.gif)
 
-You can also change the meeting's settings before it even starts: whether it repeats, the kind of call, the transcript and summary, Protected, slow mode in chat, and Private.
-
 ![The meeting's settings in the schedule form](../../assets/articles/convex-meetings/meeting-settings.png)
+
+You can also change the settings before the meeting even starts: who can join, who can invite others, Protected, the live transcript and slow mode in chat.
+
+![The meeting page before the call starts, with the Access settings](../../assets/articles/convex-meetings/meeting-access-before-start.png)
 
 ### How we know the time is right
 
