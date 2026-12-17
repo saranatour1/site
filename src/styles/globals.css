@@ -7,6 +7,7 @@
   --color-blue-1: #2a9d8f;
   --color-blue-text: #1d756a; /* blue-1 darkened to pass 4.5:1 on white-1 */
   --font-recoleta: 'Recoleta';
+  --font-system: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 /* Custom utilities / extended utilities */
@@ -58,4 +59,28 @@
   @media (prefers-reduced-motion: reduce) {
     .magnetic::after { transition: none !important; }
   }
+}
+
+/* Article page: a white article card on a light gray page.
+   Unlayered on purpose, so these win over the typography plugin's sizes. */
+body:has(.article-page) { background-color: #f2f2f0; }
+.article-page aside section { background-color: #fff; }
+
+.article-prose { font-size: 19px; line-height: 1.7; }
+.article-prose :where(h2) { font-size: 1.55em; line-height: 1.3; margin-top: 1.8em; margin-bottom: 0.6em; }
+.article-prose :where(h3) { font-size: 1.25em; line-height: 1.35; margin-top: 1.6em; margin-bottom: 0.5em; }
+/* Captions sit just under their picture: small, centered, muted. */
+.article-prose figcaption {
+  margin-top: -1.25em;
+  margin-bottom: 2.25em;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  color: #6b6b6b;
+}
+.article-prose table { font-size: 0.85em; }
+/* X post embeds: centered in the column once the widget renders. */
+.article-prose .twitter-tweet-rendered { margin-inline: auto; }
+@media (max-width: 40rem) {
+  .article-prose { font-size: 17px; line-height: 1.65; }
 }

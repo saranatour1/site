@@ -18,23 +18,36 @@ const more = articles.filter((other) => other.id !== article.id).slice(0, 3);
 ---
 
 <ArticleLayout article={article} more={more}>
-  <header class="flex flex-col gap-5 border-b border-black-1/10 pb-8">
-    <span class="self-start rounded-full bg-blue-1/12 px-3 py-1 text-[13px] text-[#14564e]">{tags[0] ?? "Writing"}</span>
-    {/* Same transition names as the list rows, so the title and description glide into place. */}
-    <h1 class="text-[60px] leading-[1.05] tracking-tight max-sm:text-4xl" transition:name={`article-title-${article.id}`}>{title}</h1>
-    <p class="text-xl leading-normal text-[#4a4843] max-sm:text-lg" transition:name={`article-description-${article.id}`}>{description}</p>
-    <div class="mt-2 flex items-center gap-3">
-      <Image src={avatar} alt="" width={40} height={40} densities={[1, 2]} class="size-10 rounded-full ring-1 ring-black-1/10" />
-      <div class="flex flex-col gap-0.5">
-        <span>Sara</span>
-        <ArticleMeta article={article} class="text-sm" />
+  {/* The article card: author row, title, tags and description, then the body. */}
+  <div class="rounded-lg bg-white px-10 pt-12 pb-14 shadow-[0_0_0_1px_rgb(0_0_0/0.06)] max-md:px-8 max-sm:-mx-3 max-sm:px-5 max-sm:pt-8 max-sm:pb-10">
+    <header class="flex flex-col gap-4 pb-8">
+      <div class="flex items-center gap-3">
+        <Image src={avatar} alt="" width={40} height={40} densities={[1, 2]} class="size-10 rounded-full ring-1 ring-black-1/10" />
+        <div class="flex flex-col">
+          <span class="font-semibold leading-tight">Sara Natour</span>
+          <ArticleMeta article={article} class="text-[13px]" />
+        </div>
       </div>
-    </div>
-  </header>
-  {/* wrap-anywhere: long bare URLs break onto the next line instead of widening the page on mobile. Code blocks still scroll. */}
-  <article class="prose prose-xl prose-neutral max-w-none pt-12 wrap-anywhere max-sm:prose-lgprose-headings:font-normal prose-headings:text-black-1 prose-a:text-blue-text prose-a:underline-offset-4 prose-blockquote:border-blue-1 prose-blockquote:font-normal prose-blockquote:text-black-1 prose-pre:rounded-2xl prose-pre:bg-black-1 prose-img:mx-auto prose-img:rounded-2xl prose-figcaption:text-center prose-figcaption:text-[#6b6860]">
-    <Content />
-  </article>
+      {/* Same transition names as the list rows, so the title and description glide into place. */}
+      <h1 class="mt-2 text-[44px] font-extrabold leading-[1.15] tracking-tight text-black-1 max-sm:text-[30px]" transition:name={`article-title-${article.id}`}>{title}</h1>
+      {
+        tags.length > 0 && (
+          <ul class="m-0 flex list-none flex-wrap gap-1 p-0" aria-label="Tags">
+            {tags.map((tag) => (
+              <li class="rounded-md border border-transparent px-2 py-1 text-[15px] leading-none text-[#3d3d3d] transition-colors hover:border-black-1/10 hover:bg-black-1/[0.03]">
+                <span class="text-blue-1" aria-hidden="true">#</span>{tag.toLowerCase().replace(/\s+/g, "")}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <p class="text-[19px] leading-relaxed text-[#525252] max-sm:text-[17px]" transition:name={`article-description-${article.id}`}>{description}</p>
+    </header>
+    {/* wrap-anywhere: long bare URLs break onto the next line instead of widening the page on mobile. Code blocks still scroll. */}
+    <article class="article-prose prose prose-lg prose-neutral max-w-none wrap-anywhere prose-headings:font-bold prose-headings:text-black-1 prose-a:text-blue-text prose-a:underline-offset-4 prose-blockquote:border-blue-1 prose-blockquote:font-normal prose-blockquote:text-black-1 prose-pre:rounded-md prose-pre:bg-black-1 prose-img:mx-auto prose-img:rounded-md">
+      <Content />
+    </article>
+  </div>
 </ArticleLayout>
 
 <script>

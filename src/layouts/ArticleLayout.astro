@@ -66,8 +66,9 @@ const jsonLd = [
     {tags.map((tag) => <meta property="article:tag" content={tag} />)}
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   </Fragment>
-  <div class="flex w-full max-w-280 flex-wrap items-start gap-x-16 gap-y-12 pt-8">
-    <main class="flex min-w-0 max-w-170 flex-[999_1_560px] flex-col">
+  {/* article-page: gray page behind the white article card (see globals.css). */}
+  <div class="article-page flex w-full max-w-280 flex-wrap items-start gap-x-8 gap-y-8 pt-8 font-system">
+    <main class="flex min-w-0 max-w-190 flex-[999_1_600px] flex-col">
       <slot />
     </main>
     <ArticleSidebar more={more} />
