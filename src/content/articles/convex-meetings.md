@@ -51,7 +51,7 @@ Every delayed job runs on Convex’s scheduler, so there are no cron jobs at all
 
 ### Passkeys after Google or GitHub
 
-You sign in with Google or GitHub, then confirm with a passkey every time. Convex Auth has no step-up sign-in, so we call Convex's passkey component directly: your first visit registers a passkey, and every visit after that checks it before any signed-in page loads.
+You sign in with Google or GitHub, then confirm with a passkey every time. [Convex Auth](https://www.convex.dev/components/auth) has no step-up sign-in, so we call Convex's passkey component directly: your first visit registers a passkey, and every visit after that checks it before any signed-in page loads.
 
 ![Sign in with Google or GitHub, then the passkey step, then the app](../../assets/articles/convex-meetings/passkeys-diagram.png)
 
@@ -71,7 +71,7 @@ Every invite, join and guest link carries a random secret, and Convex stores onl
 
 ### Workpool for the slow jobs
 
-I use three workpools so slow jobs don’t hold up the request:
+I use three [workpools](https://www.convex.dev/components/workpool) so slow jobs don’t hold up the request:
 
 - **Email:** 2 at a time and never retried, because Cloudflare's email API has no idempotency key, so a retry could send twice.
 - **Moderation:** 10 at a time, up to 4 tries with backoff.
@@ -152,10 +152,6 @@ Every meeting time is saved as an exact moment in UTC plus the meeting's time zo
 - **Updates that stick:** each reschedule, repeat, removal or cancel bumps a sequence number, so calendar apps apply the change instead of ignoring it as old. A cancel goes to everyone who hadn't declined.
 - **Send results:** org and guest invites save what Cloudflare's email API sent back, and a failed org invite shows "Email not sent" with the reason on the Members page.
 - **Replies in the app:** each invitee is pending, going or not going in Convex Meetings itself. Replies from someone's calendar app aren't read back.
-
-## Calls in the browser
-
-_RealtimeKit presets, the webhook that tracks who is in the call, ringing a teammate, and meetings that end two minutes after the call empties._
 
 ## Drawing on screen shares
 
