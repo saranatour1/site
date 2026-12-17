@@ -74,7 +74,7 @@ These are the jobs Convex's scheduler runs later, with no cron jobs at all:
 
 You sign in with Google or GitHub, then confirm with a passkey every time. Convex Auth has no step-up sign-in, so we drive Convex's passkey component directly: your first visit registers a passkey, and every visit after that checks it before any page loads.
 
-_Diagram goes here: Google or GitHub sign-in, then the passkey step, then the app._
+![Sign in with Google or GitHub, then the passkey step, then the app](../../assets/articles/convex-meetings/passkeys-diagram.png)
 
 ### Links made on the fly
 
