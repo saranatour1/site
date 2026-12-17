@@ -66,10 +66,14 @@ const jsonLd = [
     {tags.map((tag) => <meta property="article:tag" content={tag} />)}
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   </Fragment>
-  <div class="flex w-full max-w-280 flex-wrap items-start gap-x-16 gap-y-12 pt-8">
-    <main class="flex min-w-0 max-w-170 flex-[999_1_560px] flex-col">
+  {/* One centered reading column, about 680px. More articles follow the story instead of sitting beside it. */}
+  <div class="flex w-full max-w-170 flex-col pt-8 max-sm:pt-4">
+    <main class="flex min-w-0 flex-col">
       <slot />
     </main>
-    <ArticleSidebar more={more} />
+    {/* *:max-w-none: the sidebar fills the column width here. */}
+    <div class="mt-16 border-t border-black-1/10 pt-12 *:max-w-none">
+      <ArticleSidebar more={more} />
+    </div>
   </div>
 </Layout>

@@ -18,23 +18,33 @@ const more = articles.filter((other) => other.id !== article.id).slice(0, 3);
 ---
 
 <ArticleLayout article={article} more={more}>
-  <header class="flex flex-col gap-5 border-b border-black-1/10 pb-8">
-    <span class="self-start rounded-full bg-blue-1/12 px-3 py-1 text-[13px] text-[#14564e]">{tags[0] ?? "Writing"}</span>
+  {/* Story header: big bold title, a lighter subtitle, then the author row between two thin rules. */}
+  <header class="font-reading flex flex-col">
     {/* Same transition names as the list rows, so the title and description glide into place. */}
-    <h1 class="text-[60px] leading-[1.05] tracking-tight max-sm:text-4xl" transition:name={`article-title-${article.id}`}>{title}</h1>
-    <p class="text-xl leading-normal text-[#4a4843] max-sm:text-lg" transition:name={`article-description-${article.id}`}>{description}</p>
-    <div class="mt-2 flex items-center gap-3">
-      <Image src={avatar} alt="" width={40} height={40} densities={[1, 2]} class="size-10 rounded-full ring-1 ring-black-1/10" />
-      <div class="flex flex-col gap-0.5">
-        <span>Sara</span>
+    <h1 class="text-[42px] font-bold leading-[1.22] tracking-[-0.016em] max-sm:text-[32px] max-sm:leading-[1.25]" transition:name={`article-title-${article.id}`}>{title}</h1>
+    <p class="mt-3 text-[22px] leading-[1.4] text-[#6b6860] max-sm:text-xl" transition:name={`article-description-${article.id}`}>{description}</p>
+    <div class="mt-8 flex items-center gap-3 border-y border-black-1/10 py-4">
+      <Image src={avatar} alt="" width={44} height={44} densities={[1, 2]} class="size-11 shrink-0 rounded-full ring-1 ring-black-1/10" />
+      <div class="flex min-w-0 flex-col gap-0.5">
+        <span class="font-medium">Sara</span>
         <ArticleMeta article={article} class="text-sm" />
       </div>
     </div>
   </header>
-  {/* wrap-anywhere: long bare URLs break onto the next line instead of widening the page on mobile. Code blocks still scroll. */}
-  <article class="prose prose-xl prose-neutral max-w-none pt-12 wrap-anywhere max-sm:prose-lgprose-headings:font-normal prose-headings:text-black-1 prose-a:text-blue-text prose-a:underline-offset-4 prose-blockquote:border-blue-1 prose-blockquote:font-normal prose-blockquote:text-black-1 prose-pre:rounded-2xl prose-pre:bg-black-1 prose-img:mx-auto prose-img:rounded-2xl prose-figcaption:text-center prose-figcaption:text-[#6b6860]">
+  {/* .story (globals.css) sets the reading rhythm, images, captions and quotes.
+      wrap-anywhere: long bare URLs break onto the next line instead of widening the page on mobile. Code blocks still scroll. */}
+  <article class="story font-reading prose prose-xl prose-neutral max-w-none pt-10 wrap-anywhere max-sm:prose-lg prose-a:text-blue-text prose-a:underline-offset-4 prose-pre:rounded-xl prose-pre:bg-black-1">
     <Content />
   </article>
+  {
+    tags.length > 0 && (
+      <ul aria-label="Topics" class="font-reading mt-12 flex flex-wrap gap-2">
+        {tags.map((tag) => (
+          <li class="rounded-full bg-black-1/5 px-4 py-2 text-sm text-[#4a4843]">{tag}</li>
+        ))}
+      </ul>
+    )
+  }
 </ArticleLayout>
 
 <script>
