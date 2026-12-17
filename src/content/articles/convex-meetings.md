@@ -42,6 +42,8 @@ _Convex owns every meeting, chat and recap; RealtimeKit only carries the call._
 
 ![Six components, four emails and five scheduled jobs run on Convex](../../assets/articles/convex-meetings/what-each-part-does-diagram.png)
 
+<figcaption>The components, emails and scheduled jobs, all on Convex.</figcaption>
+
 Everything runs on Convex, and the scheduler handles every delayed job, with no cron jobs at all.
 
 ### Passkeys after Google or GitHub
