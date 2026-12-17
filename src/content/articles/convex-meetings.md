@@ -44,6 +44,32 @@ It also has public rooms, if you want to run a public conference or something li
 
 _Convex owns every meeting, chat and recap; RealtimeKit only carries the call._
 
+### What each part does
+
+These are the Convex components the app uses:
+
+- **Convex Auth 2.0:** Google and GitHub sign-in, plus the passkey step after it.
+- **Workpool:** three pools run the slow jobs: sending emails, moderation checks, and saving profile pictures.
+- **Rate limiter:** caps chat, reactions, joins, invites, rings, drawing strokes and new meetings.
+- **R2:** call recordings live in Cloudflare R2, and the app hands out a signed link that works for an hour.
+- **Aggregate:** keeps live counts of who's waiting, who joined and who was let in for a public room's waiting room.
+- **Cloudflare email component:** my own component, which sends every email through Cloudflare's Email Sending API.
+
+These are the emails it sends:
+
+- **Org invites:** says who invited you and to which org, with a link that works once and lasts 7 days.
+- **Meeting invites:** says who invited you to which meeting, with a calendar file and a link to reply and join.
+- **Cancellations:** says which meeting was cancelled, with a calendar file that takes the event off your calendar.
+- **Guest invites:** a personal link to join from the browser, with no account needed.
+
+These are the jobs Convex's scheduler runs later, with no cron jobs at all:
+
+- **Unanswered rings:** after 30 seconds, a ring turns into a missed call.
+- **Empty calls:** 2 minutes after the last person leaves, the meeting ends and its RealtimeKit meeting shuts down.
+- **Agents:** an agent that stops checking in for 2 minutes is marked as gone.
+- **Moderation evidence:** a reported video frame that Jev flags is kept for 7 days, then deleted. One it clears is deleted right away.
+- **RealtimeKit calls:** setting up a meeting, removing someone from a call and clearing a transcript run as background jobs, so nobody waits on Cloudflare.
+
 ### Passkeys after Google or GitHub
 
 You sign in with Google or GitHub, then confirm with a passkey every time. Convex Auth has no step-up sign-in, so we drive Convex's passkey component directly: your first visit registers a passkey, and every visit after that checks it before any page loads.
