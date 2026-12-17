@@ -91,7 +91,7 @@ Each secret has its own lifetime:
 - **Guest passes:** 30 days.
 - **A ring nobody answers:** turns into a missed call after 30 seconds.
 
-_Chart goes here: how long each kind of link lives._
+![How long each kind of link lives: 7 days, up to 30 days, 30 days and 30 seconds](../../assets/articles/convex-meetings/link-lifetimes.png)
 
 ### Workpool for the slow jobs
 
@@ -101,17 +101,23 @@ Three workpools keep slow work off the request:
 - **Moderation:** 10 at a time, up to 4 tries with backoff.
 - **Avatars:** 5 at a time, retried.
 
-_Diagram goes here: a request queues a job, the workpool runs it, and the result lands back in Convex._
+![A request hands slow jobs to three workpools, and each result is written back to Convex](../../assets/articles/convex-meetings/workpool-diagram.png)
+
+_a request queues a job, the workpool runs it, and the result lands back in Convex._
 
 ### Emails through Cloudflare
 
 Emails go out through my own Convex component, [@sarant/cloudflare-email-component](https://www.npmjs.com/package/@sarant/cloudflare-email-component), which sends them with Cloudflare’s Email Sending API. It runs on the email workpool, so sending never holds up the request. To use it, you need a Cloudflare account ID, an API token with the Email Sending: Edit permission, and a from address on a domain you’ve added to Cloudflare. Invite emails stop at 2,700 a month, to stay inside Cloudflare’s free usage.
 
+![A meeting invite email with a join link and the calendar file](../../assets/articles/convex-meetings/invite-email.png)
+
+![A cancellation email, with the meeting removed from Google Calendar](../../assets/articles/convex-meetings/cancel-email.png)
+
 ### Rate limiter
 
 Convex's rate limiter component guards anything people could spam: chat, reactions, joins, invites, rings and drawing strokes. Most limits are token buckets, so short bursts are fine. Creating meetings is a fixed window of 10 a day per person.
 
-_Chart goes here: the limits side by side._
+![The rate limits per minute, per hour and per day, side by side](../../assets/articles/convex-meetings/rate-limits.png)
 
 ### Convex is the real-time part
 
@@ -123,7 +129,7 @@ _GIF goes here: someone joins, and the people list updates on another screen._
 
 The landing page and public rooms render on the server and need no sign-in, so link previews, search engines and agents can read them. Invite, join and guest links open without an account too. Everything else sits behind sign-in and the passkey step, and Convex checks every call, not just the page.
 
-_Diagram goes here: which pages are public and which need sign-in._
+![Which pages are public, which open from a link, and which need sign-in and the passkey](../../assets/articles/convex-meetings/auth-wall.png)
 
 ## Scheduling across time zones
 
