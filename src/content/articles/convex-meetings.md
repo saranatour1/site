@@ -83,7 +83,7 @@ Convex's rate limiter component guards anything people could spam: chat, reactio
 
 _Chart goes here: the limits side by side._
 
-### Convex in the real-time part
+### Convex is the real-time part
 
 RealtimeKit carries the audio and video, and Convex keeps everything else live. RealtimeKit's webhook writes one row per connected device, so who's in the call is a Convex query that updates by itself. Chat, the live transcript, drawings on screen shares and agents' presence are Convex rows too. When the last person leaves, Convex waits two minutes, then ends the meeting.
 
