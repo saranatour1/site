@@ -97,7 +97,9 @@ _Diagram goes here: which pages are public and which need sign-in._
 
 ## Scheduling across time zones
 
-_Find a time, each meeting's own time zone, and calendar invites sent through your Cloudflare email component on a workpool._
+AI agents are really bad at anything to do with time. Ask one to work out a meeting time across time zones, and it tends to overcomplicate it.
+
+Luxon is a package I've used for a really long time, because I don't want to deal with converting dates and times myself. It does the math for me, and it's built on Intl, which is already native to the browser: Intl.DateTimeFormat and Intl.RelativeTimeFormat.
 
 Two tools split the time work. Luxon does the math: on the Convex side it checks that a time zone is a real IANA zone, turns a meeting's time in its own zone into an exact moment, works out repeating meetings, and writes the times in calendar invites and emails. Intl does the showing in the browser: it reads your time zone from the browser, and the calendar formats every time with Intl.DateTimeFormat, so you get a 12- or 24-hour clock depending on your locale.
 
@@ -107,6 +109,21 @@ What that looks like for the person:
 - **Calendar:** it opens in your browser's time zone, and you can add more zones beside it.
 - **Find a time:** each person's row uses their own zone. If their profile zone and the zone their browser last reported don't match, the row says "Time zone not confirmed", and tapping it shows what your time would be for them in each zone.
 - **Repeating meetings:** if a slot moves on someone's clock between one week and the next, like after a daylight saving change, Find a time lists who it changes for.
+
+### How we know the time is right
+
+Every meeting time is saved as an exact moment in UTC plus the meeting's time zone name, like Asia/Hebron. No one, person or agent, does the offset math by hand.
+
+- **Checks in Convex:** it turns away an unknown time zone, a start that isn't HH:mm, a meeting shorter than 5 minutes or longer than 12 hours, and one that runs past midnight.
+- **Agents give the wall time:** the schedule tool takes a local time like 2026-11-20T15:00 and a time zone, and Luxon does the rest. If Luxon can't read the time, the agent gets the reason back and can try again.
+- **Tests:** 10:30 in New York reads as 16:30 in Berlin in November, and 15:30 in March, after US clocks change and before Europe's do.
+
+### How we know the invite went out
+
+- **One event per meeting:** every invite email carries a calendar file with the time in the meeting's own zone and an ID tied to the meeting code, so calendar apps keep one event instead of piling up copies.
+- **Updates that stick:** each reschedule, repeat, removal or cancel bumps a sequence number, so calendar apps apply the change instead of ignoring it as old. A cancel goes to everyone who hadn't declined.
+- **Send results:** org and guest invites save what Cloudflare's email API sent back, and a failed org invite shows "Email not sent" with the reason on the Members page.
+- **Replies in the app:** each invitee is pending, going or not going in Convex Meetings itself. Replies from someone's calendar app aren't read back.
 
 ## Calls in the browser
 
