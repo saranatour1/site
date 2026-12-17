@@ -26,6 +26,8 @@ It also has public rooms, if you want to run a public conference or something li
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">Meetings should feel snappy, almost as if they were local.<br><br>I built this neat Meetings website on top of convex + cloudflare + Tanstack start to make that happen, because I deserve better mhm-mhm. <br><br>Oh And you can add your humans to meetings https://t.co/4HvvjwVRGS</p>&mdash; Sara (@_sarant) <a href="https://x.com/_sarant/status/2123140463494398403?ref_src=twsrc%5Etfw">November 18, 2026</a></blockquote>
 
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">I am not too good at vague posting, but I gave @convex swift a quick go <br><br>not too bad! <br><br>release notes -&gt; https://t.co/TGXAcw4q25 https://t.co/sA2nJZ3JGP</p>&mdash; Sara (@_sarant) <a href="https://x.com/_sarant/status/2129287350618619944?ref_src=twsrc%5Etfw">December 5, 2026</a></blockquote>
+
 ## The nifty works
 
 | Part | What runs it |
