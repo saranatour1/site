@@ -48,11 +48,11 @@ _Convex owns every meeting, chat and recap; RealtimeKit only carries the call._
 
 These are the Convex components the app uses:
 
-- **Convex Auth 2.0:** Google and GitHub sign-in, plus the passkey step after it.
+- **Convex Auth 2.0:** Google and GitHub sign-in, plus its passkey component, which the app calls directly for the passkey step after it.
 - **Workpool:** three pools run the slow jobs: sending emails, moderation checks, and saving profile pictures.
 - **Rate limiter:** caps chat, reactions, joins, invites, rings, drawing strokes and new meetings.
 - **R2:** call recordings live in Cloudflare R2, and the app hands out a signed link that works for an hour.
-- **Aggregate:** keeps live counts of who's waiting, who joined and who was let in for a public room's waiting room.
+- **Aggregate:** keeps live counts of who's waiting, who joined and who was let in for a meeting's waiting room, in public rooms and in meetings where people ask to join.
 - **Cloudflare email component:** my own component, which sends every email through Cloudflare's Email Sending API.
 
 These are the emails it sends:
@@ -60,7 +60,7 @@ These are the emails it sends:
 - **Org invites:** says who invited you and to which org, with a link that works once and lasts 7 days.
 - **Meeting invites:** says who invited you to which meeting, with a calendar file and a link to reply and join.
 - **Cancellations:** says which meeting was cancelled, with a calendar file that takes the event off your calendar.
-- **Guest invites:** a personal link to join from the browser, with no account needed.
+- **Guest invites:** a personal link to join from the browser, with a calendar file and no account needed.
 
 These are the jobs Convex's scheduler runs later, with no cron jobs at all:
 
@@ -72,7 +72,7 @@ These are the jobs Convex's scheduler runs later, with no cron jobs at all:
 
 ### Passkeys after Google or GitHub
 
-You sign in with Google or GitHub, then confirm with a passkey every time. Convex Auth has no step-up sign-in, so we drive Convex's passkey component directly: your first visit registers a passkey, and every visit after that checks it before any page loads.
+You sign in with Google or GitHub, then confirm with a passkey every time. Convex Auth has no step-up sign-in, so we drive Convex's passkey component directly: your first visit registers a passkey, and every visit after that checks it before any signed-in page loads.
 
 ![Sign in with Google or GitHub, then the passkey step, then the app](../../assets/articles/convex-meetings/passkeys-diagram.png)
 
@@ -81,15 +81,6 @@ You sign in with Google or GitHub, then confirm with a passkey every time. Conve
 Every invite, join and guest link carries a random secret, and Convex stores only its SHA-256 hash, so the database alone can't open anything. Meetings get a short code like abc-defg-hij, and a host can give a meeting a new link at any time without breaking old invites or recaps.
 
 ![Pressing Start now makes a new meeting with its own code and a Copy link button](../../assets/articles/convex-meetings/link-creation.gif)
-
-### Links that expire
-
-Each secret has its own lifetime:
-
-- **Email invites to an org:** 7 days, and they work once.
-- **Org invite links:** 1, 7 or 30 days, with an optional use limit.
-- **Guest passes:** 30 days.
-- **A ring nobody answers:** turns into a missed call after 30 seconds.
 
 ![How long each kind of link lives: 7 days, up to 30 days, 30 days and 30 seconds](../../assets/articles/convex-meetings/link-lifetimes.png)
 
@@ -109,7 +100,7 @@ _a request queues a job, the workpool runs it, and the result lands back in Conv
 
 Emails go out through my own Convex component, [@sarant/cloudflare-email-component](https://www.npmjs.com/package/@sarant/cloudflare-email-component), which sends them with Cloudflare’s Email Sending API. It runs on the email workpool, so sending never holds up the request. To use it, you need a Cloudflare account ID, an API token with the Email Sending: Edit permission, and a from address on a domain you’ve added to Cloudflare. Invite emails stop at 2,700 a month, to stay inside Cloudflare’s free usage.
 
-![A meeting invite email with a join link and the calendar file](../../assets/articles/convex-meetings/invite-email.png)
+![A guest invite email with a join link and the calendar file](../../assets/articles/convex-meetings/invite-email.png)
 
 ![A cancellation email, with the meeting removed from Google Calendar](../../assets/articles/convex-meetings/cancel-email.png)
 
@@ -164,7 +155,7 @@ Every meeting time is saved as an exact moment in UTC plus the meeting's time zo
 
 ### How we know the invite went out
 
-- **One event per meeting:** every invite email carries a calendar file with the time in the meeting's own zone and an ID tied to the meeting code, so calendar apps keep one event instead of piling up copies.
+- **One event per meeting:** every meeting invite, guest invite and cancellation email carries a calendar file with the time in the meeting's own zone and an ID tied to the meeting code, so calendar apps keep one event instead of piling up copies.
 - **Updates that stick:** each reschedule, repeat, removal or cancel bumps a sequence number, so calendar apps apply the change instead of ignoring it as old. A cancel goes to everyone who hadn't declined.
 - **Send results:** org and guest invites save what Cloudflare's email API sent back, and a failed org invite shows "Email not sent" with the reason on the Members page.
 - **Replies in the app:** each invitee is pending, going or not going in Convex Meetings itself. Replies from someone's calendar app aren't read back.
@@ -179,7 +170,7 @@ _Excalidraw-style marks synced as Convex rows, undo and redo, and saved snapshot
 
 ![Annotating on someone's screen share during a call](../../assets/articles/convex-meetings/screen-share-annotate.gif)
 
-![Drawing on the Excalidraw whiteboard during a call](../../assets/articles/convex-meetings/whiteboard-drawing.gif)
+![Drawing on the whiteboard during a call](../../assets/articles/convex-meetings/whiteboard-drawing.gif)
 
 ## Recaps
 
@@ -213,15 +204,15 @@ You can bring your own AI agent into a call, as long as it can use a browser. It
 
 So what did we learn from this project? Mostly that you can do pretty much anything with Convex, as long as you know how to glue things together.
 
-This project leans on Convex components: the workpool, the rate limiter, R2, and the Cloudflare email component I released. Convex Auth 2.0 handles sign-in. Using Cloudflare’s RealtimeKit with Convex was easy, and the app feels smooth. Simple things that are native to the browser go a long way too, like Intl.DateTimeFormat for times, and the user agent to tell AI agents apart from the people using the app.
+This project leans on Convex components: the workpool, the rate limiter, R2, the aggregate, and the Cloudflare email component I released. Convex Auth 2.0 handles sign-in. Using Cloudflare’s RealtimeKit with Convex was easy, and the app feels smooth. Simple things that are native to the browser go a long way too, like Intl.DateTimeFormat for times, and the user agent to tell AI agents apart from the people using the app.
 
-There’s also moderation with Jev, especially in public rooms, because people love to put their own weird things into chats and names, and who knows, this might get abused. Jev checks chat messages, guest names and video in public rooms.
+There’s also moderation with Jev in public rooms, because people love to put their own weird things into chats and names, and who knows, this might get abused. Jev checks chat messages, the names of guests and people let in, video frames someone reports, and recap summaries.
 
 You’re welcome to try it out at [convex-meetings.stream](https://convex-meetings.stream). Better yet, [fork it on GitHub](https://github.com/saranatour1/convex-meetings) and change it so it matches your own requirements.
 
 ## Pricing breakdown
 
-Calls run on Cloudflare RealtimeKit, and everything else runs on Convex. Both give you free usage every month before they charge anything.
+Calls run on Cloudflare RealtimeKit, and everything else runs on Convex. Both give you free usage before they charge anything: a monthly allowance, plus a daily one for transcripts.
 
 ### Cloudflare RealtimeKit
 
