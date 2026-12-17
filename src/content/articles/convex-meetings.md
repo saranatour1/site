@@ -1,0 +1,214 @@
+---
+title: "Building a Meetings app on top of Convex and Cloudflare"
+description: How I built Convex Meetings, an open-source video meetings app, on Convex and Cloudflare RealtimeKit.
+pubDate: 2026-12-17
+tags: [Convex, Cloudflare, RealtimeKit, AI agents, video calls, open source]
+ogIcon: ../../assets/articles/convex-meetings/logo.png
+draft: false
+---
+
+I’ve wanted to build my own conference app for about two years now, to try Cloudflare's RealtimeKit, which was still in beta back then.
+
+I wanted an open-source app where calls don’t lag. Cloudflare has servers all over the world, so each person connects to the closest one, and the call feels like everyone is in the same room.
+
+Zoom and Google Meet lag on me all the time, so that was most of the motivation. It doesn’t have custom backgrounds or noise removal yet, but it works well for me, and it uses Convex!
+
+Here's how we did it.
+
+## What Convex Meetings is
+
+Convex Meetings is a conference app built on top of Convex and Cloudflare’s RealtimeKit API. Convex runs the backend, and Cloudflare carries the audio and video, so calls stay snappy.
+
+It also reads the user agent to tell which AI is trying to join your meeting.
+
+The rate limits are harsh, mainly because this is more of a personal project than a startup launch, so please go easy on it. There’s moderation in place too.
+
+It also has public rooms, if you want to run a public conference or something like that.
+
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Meetings should feel snappy, almost as if they were local.<br><br>I built this neat Meetings website on top of convex + cloudflare + Tanstack start to make that happen, because I deserve better mhm-mhm. <br><br>Oh And you can add your humans to meetings https://t.co/4HvvjwVRGS</p>&mdash; Sara (@_sarant) <a href="https://x.com/_sarant/status/2123140463494398403?ref_src=twsrc%5Etfw">November 18, 2026</a></blockquote>
+
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">I am not too good at vague posting, but I gave @convex swift a quick go <br><br>not too bad! <br><br>release notes -&gt; https://t.co/TGXAcw4q25 https://t.co/sA2nJZ3JGP</p>&mdash; Sara (@_sarant) <a href="https://x.com/_sarant/status/2129287350618619944?ref_src=twsrc%5Etfw">December 5, 2026</a></blockquote>
+
+![The calendar with a new meeting on Tuesday](../../assets/articles/convex-meetings/calendar-week-view.png)
+
+<figcaption>The week view with a new meeting open, its link ready to share.</figcaption>
+
+## The nifty works
+
+| Part | What runs it |
+| --- | --- |
+| Data and backend functions | Convex |
+| Web app | TanStack Start on Cloudflare Workers |
+| Audio and video | Cloudflare RealtimeKit |
+
+### What each part does
+
+![Six components, four emails and five scheduled jobs run on Convex](../../assets/articles/convex-meetings/what-each-part-does-diagram.png)
+
+<figcaption>The components, emails and scheduled jobs, all on Convex.</figcaption>
+
+Every delayed job runs on Convex’s scheduler, so there are no cron jobs at all.
+
+### Passkeys after Google or GitHub
+
+You sign in with Google or GitHub, then confirm with a passkey every time. [Convex Auth](https://www.convex.dev/components/auth) has no step-up sign-in, so we call Convex's passkey component directly: your first visit registers a passkey, and every visit after that checks it before any signed-in page loads.
+
+![Sign in with Google or GitHub, then the passkey step, then the app](../../assets/articles/convex-meetings/passkeys-diagram.png)
+
+<figcaption>Google or GitHub first, then a passkey, then the app.</figcaption>
+
+### Links made on the fly
+
+Every invite, join and guest link carries a random secret, and Convex stores only its SHA-256 hash, so the database alone can't open anything. Meetings get a short code like abc-defg-hij, and a host can give a meeting a new link at any time without breaking old invites or recaps.
+
+![Pressing Start now makes a new meeting with its own code and a Copy link button](../../assets/articles/convex-meetings/link-creation.gif)
+
+<figcaption>Start now makes a meeting with its own code and link.</figcaption>
+
+![How long each kind of link lives: 7 days, up to 30 days, 30 days and 30 seconds](../../assets/articles/convex-meetings/link-lifetimes.png)
+
+<figcaption>How long each kind of link lasts.</figcaption>
+
+### Workpool for the slow jobs
+
+I use three [workpools](https://www.convex.dev/components/workpool) so slow jobs don’t hold up the request:
+
+- **Email:** 2 at a time and never retried, because Cloudflare's email API has no idempotency key, so a retry could send twice.
+- **Moderation:** 10 at a time, up to 4 tries with backoff.
+- **Avatars:** 5 at a time, retried.
+
+![A request hands slow jobs to three workpools, and each result is written back to Convex](../../assets/articles/convex-meetings/workpool-diagram.png)
+
+<figcaption>A request queues a job, the workpool runs it, and the result lands back in Convex.</figcaption>
+
+### Emails through Cloudflare
+
+Emails go out through my own Convex component, [@sarant/cloudflare-email-component](https://www.npmjs.com/package/@sarant/cloudflare-email-component), which sends them with Cloudflare’s Email Sending API. It runs on the email workpool, so sending never holds up the request. To use it, you need a Cloudflare account ID, an API token with the Email Sending: Edit permission, and a from address on a domain you’ve added to Cloudflare.
+
+![A guest invite email with a join link and the calendar file](../../assets/articles/convex-meetings/invite-email.png)
+
+<figcaption>The guest invite, with a join link and a calendar file.</figcaption>
+
+![A cancellation email, with the meeting removed from Google Calendar](../../assets/articles/convex-meetings/cancel-email.png)
+
+<figcaption>The cancellation email takes the meeting off your calendar.</figcaption>
+
+### Rate limiter
+
+Convex's [rate limiter component](https://www.convex.dev/components/rate-limiter) guards anything people could spam: chat, reactions, joins, invites, rings and drawing strokes. Most limits are token buckets, so short bursts are fine. Creating meetings is a fixed window of 10 a day per person.
+
+![The rate limits per minute, per hour and per day, side by side](../../assets/articles/convex-meetings/rate-limits.png)
+
+<figcaption>The rate limits per minute, per hour and per day.</figcaption>
+
+### Inside and outside the auth wall
+
+The landing page and public rooms render on the server and need no sign-in, so link previews, search engines and agents can read them. Invite, join and guest links open without an account too. Everything else sits behind sign-in and the passkey step, and Convex checks every call, not just the page.
+
+![Which pages are public, which open from a link, and which need sign-in and the passkey](../../assets/articles/convex-meetings/auth-wall.png)
+
+<figcaption>Public pages, pages that open from a link, and pages behind sign-in.</figcaption>
+
+## Scheduling across time zones
+
+AI agents are really bad at anything to do with time. Ask one to work out a meeting time across time zones, and it tends to overcomplicate it.
+
+Luxon is a package I've used for a really long time, because I don't want to deal with converting dates and times myself. It does the math for me, and it's built on Intl, which is already native to the browser.
+
+On the Convex side, Luxon checks that a time zone is a real IANA zone, turns a meeting's time in its own zone into an exact moment, works out repeating meetings, and writes the times in calendar invites and emails. Intl handles the display in the browser: it reads your time zone from the browser, and the calendar formats every time with Intl.DateTimeFormat, so you get a 12- or 24-hour clock depending on your locale.
+
+What you see:
+
+- **Invites and emails:** the time is written in the meeting's own zone with its offset, like "Tue, Dec 15 at 13:10 GMT+2".
+- **Calendar:** it opens in your browser's time zone, and you can add more zones beside it.
+- **Find a time:** each person's row uses their own zone. If their profile zone and the zone their browser last reported don't match, the row says "Time zone not confirmed", and tapping it shows what your time would be for them in each zone.
+- **Repeating meetings:** if a slot moves on someone's clock between one week and the next, like after a daylight saving change, Find a time lists who it changes for.
+
+![Scheduling a meeting with two time zones side by side](../../assets/articles/convex-meetings/scheduling-two-time-zones.gif)
+
+<figcaption>Scheduling a meeting across two time zones.</figcaption>
+
+![The meeting's settings in the schedule form](../../assets/articles/convex-meetings/meeting-settings.png)
+
+<figcaption>The meeting's settings in the schedule form.</figcaption>
+
+You can also change the settings before the meeting even starts: who can join, who can invite others, Protected, the live transcript and slow mode in chat.
+
+![The meeting page before the call starts, with the Access settings](../../assets/articles/convex-meetings/meeting-access-before-start.png)
+
+<figcaption>Changing who can join before the call starts.</figcaption>
+
+### How we know the time is right
+
+Every meeting time is saved as an exact moment in UTC plus the meeting's time zone name, like Europe/Berlin. No one, person or agent, does the offset math by hand.
+
+- **Checks in Convex:** it turns away an unknown time zone, a start that isn't HH:mm, a meeting shorter than 5 minutes or longer than 12 hours, and one that runs past midnight.
+- **Agents send a local time:** the schedule tool takes a local time like 2026-11-20T15:00 and a time zone, and Luxon does the rest. If Luxon can't read the time, the agent gets the reason back and can try again.
+- **Tests:** 10:30 in New York reads as 16:30 in Berlin in November, and 15:30 in March, after US clocks change and before Europe's do.
+
+### How we know the invite went out
+
+- **One event per meeting:** every meeting invite, guest invite and cancellation email carries a calendar file with the time in the meeting's own zone and an ID tied to the meeting code, so calendar apps keep one event instead of piling up copies.
+- **Updates that stick:** each reschedule, repeat, removal or cancel bumps a sequence number, so calendar apps apply the change instead of ignoring it as old. A cancel goes to everyone who hadn't declined.
+- **Send results:** org and guest invites save what Cloudflare's email API sent back, and a failed org invite shows "Email not sent" with the reason on the Members page.
+- **Replies in the app:** each invitee is pending, going or not going in Convex Meetings itself. Replies from someone's calendar app aren't read back.
+
+## Drawing on screen shares
+
+_Sharing screens, annotating on screens:_
+
+![Annotating on someone's screen share during a call](../../assets/articles/convex-meetings/screen-share-annotate.gif)
+
+<figcaption>Drawing on someone's screen share during a call.</figcaption>
+
+Excalidraw plugin:
+
+![Drawing on the whiteboard during a call](../../assets/articles/convex-meetings/whiteboard-drawing.gif)
+
+<figcaption>Drawing on the whiteboard during a call.</figcaption>
+
+## Recaps
+
+_End of call, you get a Recap that contains a summary and a transcript:_
+
+![A meeting recap: the summary, the chat and the transcript](../../assets/articles/convex-meetings/recap-scroll.gif)
+
+<figcaption>A recap with the summary, the chat and the transcript.</figcaption>
+
+## Public rooms and moderation
+
+_Public rooms, under moderation:_
+
+![Public rooms: a room called Quiet study hall with a waiting room and one message every 30 seconds](../../assets/articles/convex-meetings/public-rooms.png)
+
+<figcaption>A public room with a waiting room and slow mode.</figcaption>
+
+## AI agents in calls
+
+_Agents like Claude join through a guest link as watchers, read the live transcript and chat, and show up with their app icon._
+
+You can bring your own AI agent into a call, as long as it can use a browser. Here’s what it looks like:
+
+![The AI agent inside the call](../../assets/articles/convex-meetings/ai-agent-in-call.png)
+
+<figcaption>The AI agent in the call.</figcaption>
+
+And asking it to tell me what it sees results in this:
+
+![The AI agent's own chat after it joined the call](../../assets/articles/convex-meetings/ai-agent-chat.png)
+
+<figcaption>The AI agent's own chat after it joined.</figcaption>
+
+Here’s the Grok bot answering messages inside my chat room:
+
+![The meeting chat with the AI agent's reply](../../assets/articles/convex-meetings/ai-agent-meeting-chat.png)
+
+<figcaption>The AI agent answering in the meeting chat.</figcaption>
+
+## Wrapping up
+
+This was a new thing for me. It’s something I really wanted to use, and I’ve been using it for the past month. It’s been going great, for me at least.
+
+Would I recommend this setup to anyone? Definitely. RealtimeKit genuinely lets you do whatever you want inside the browser, and you can use it outside the browser too. I’ve tried it with Swift, Electron and Tauri (the Rust one). Electron and Tauri work well, but Swift can be a little tricky.
+
+You’re welcome to try it out at [convex-meetings.stream](https://convex-meetings.stream). Better yet, [fork it on GitHub](https://github.com/saranatour1/convex-meetings) and make it your own.
