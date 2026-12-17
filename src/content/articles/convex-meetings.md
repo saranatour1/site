@@ -214,8 +214,10 @@ You can bring your own AI agent into a call, as long as it can use a browser. It
 
 So what did we learn from this project? Mostly that you can do pretty much anything with Convex, as long as you know how to glue things together.
 
-This project leans on Convex components: the workpool, the rate limiter, R2, the aggregate, and the Cloudflare email component I released. Convex Auth 2.0 handles sign-in. Using Cloudflare’s RealtimeKit with Convex was easy, and the app feels smooth. Simple things that are native to the browser go a long way too, like Intl.DateTimeFormat for times, and the user agent to tell AI agents apart from the people using the app.
+- **Convex components:** the workpool, the rate limiter, R2, the aggregate, and the Cloudflare email component I released.
+- **Sign-in:** Convex Auth 2.0 handles it.
+- **Calls:** using Cloudflare’s RealtimeKit with Convex was easy, and the app feels smooth.
+- **Browser built-ins:** Intl.DateTimeFormat for times, and the user agent to tell AI agents apart from the people using the app. Simple things go a long way.
+- **Moderation:** Jev checks chat messages, the names of guests and people let in, video frames someone reports, and recap summaries in public rooms, because people love to put their own weird things into chats and names, and who knows, this might get abused.
 
-There’s also moderation with Jev in public rooms, because people love to put their own weird things into chats and names, and who knows, this might get abused. Jev checks chat messages, the names of guests and people let in, video frames someone reports, and recap summaries.
-
-You’re welcome to try it out at [convex-meetings.stream](https://convex-meetings.stream). Better yet, [fork it on GitHub](https://github.com/saranatour1/convex-meetings) and change it so it matches your own requirements.
+You’re welcome to try it out at [convex-meetings.stream](https://convex-meetings.stream). Better yet, [fork it on GitHub](https://github.com/saranatour1/convex-meetings) and make it your own.
