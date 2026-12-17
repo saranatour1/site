@@ -68,13 +68,19 @@ You sign in with Google or GitHub, then confirm with a passkey every time. Conve
 
 ![Sign in with Google or GitHub, then the passkey step, then the app](../../assets/articles/convex-meetings/passkeys-diagram.png)
 
+<figcaption>Google or GitHub first, then a passkey, then the app.</figcaption>
+
 ### Links made on the fly
 
 Every invite, join and guest link carries a random secret, and Convex stores only its SHA-256 hash, so the database alone can't open anything. Meetings get a short code like abc-defg-hij, and a host can give a meeting a new link at any time without breaking old invites or recaps.
 
 ![Pressing Start now makes a new meeting with its own code and a Copy link button](../../assets/articles/convex-meetings/link-creation.gif)
 
+<figcaption>Start now makes a meeting with its own code and link.</figcaption>
+
 ![How long each kind of link lives: 7 days, up to 30 days, 30 days and 30 seconds](../../assets/articles/convex-meetings/link-lifetimes.png)
+
+<figcaption>How long each kind of link lasts.</figcaption>
 
 ### Workpool for the slow jobs
 
@@ -86,7 +92,7 @@ Three workpools keep slow work off the request:
 
 ![A request hands slow jobs to three workpools, and each result is written back to Convex](../../assets/articles/convex-meetings/workpool-diagram.png)
 
-_a request queues a job, the workpool runs it, and the result lands back in Convex._
+<figcaption>a request queues a job, the workpool runs it, and the result lands back in Convex.</figcaption>
 
 ### Emails through Cloudflare
 
@@ -94,13 +100,19 @@ Emails go out through my own Convex component, [@sarant/cloudflare-email-compone
 
 ![A guest invite email with a join link and the calendar file](../../assets/articles/convex-meetings/invite-email.png)
 
+<figcaption>The guest invite, with a join link and a calendar file.</figcaption>
+
 ![A cancellation email, with the meeting removed from Google Calendar](../../assets/articles/convex-meetings/cancel-email.png)
+
+<figcaption>The cancellation email takes the meeting off your calendar.</figcaption>
 
 ### Rate limiter
 
 Convex's rate limiter component guards anything people could spam: chat, reactions, joins, invites, rings and drawing strokes. Most limits are token buckets, so short bursts are fine. Creating meetings is a fixed window of 10 a day per person.
 
 ![The rate limits per minute, per hour and per day, side by side](../../assets/articles/convex-meetings/rate-limits.png)
+
+<figcaption>The rate limits per minute, per hour and per day.</figcaption>
 
 ### Convex is the real-time part
 
@@ -113,6 +125,8 @@ _GIF goes here: someone joins, and the people list updates on another screen._
 The landing page and public rooms render on the server and need no sign-in, so link previews, search engines and agents can read them. Invite, join and guest links open without an account too. Everything else sits behind sign-in and the passkey step, and Convex checks every call, not just the page.
 
 ![Which pages are public, which open from a link, and which need sign-in and the passkey](../../assets/articles/convex-meetings/auth-wall.png)
+
+<figcaption>Public pages, pages that open from a link, and pages behind sign-in.</figcaption>
 
 ## Scheduling across time zones
 
@@ -131,11 +145,17 @@ What that looks like for the person:
 
 ![Scheduling a meeting with two time zones side by side](../../assets/articles/convex-meetings/scheduling-two-time-zones.gif)
 
+<figcaption>Scheduling a meeting across two time zones.</figcaption>
+
 ![The meeting's settings in the schedule form](../../assets/articles/convex-meetings/meeting-settings.png)
+
+<figcaption>The meeting's settings in the schedule form.</figcaption>
 
 You can also change the settings before the meeting even starts: who can join, who can invite others, Protected, the live transcript and slow mode in chat.
 
 ![The meeting page before the call starts, with the Access settings](../../assets/articles/convex-meetings/meeting-access-before-start.png)
+
+<figcaption>Changing who can join before the call starts.</figcaption>
 
 ### How we know the time is right
 
@@ -162,13 +182,19 @@ _Excalidraw-style marks synced as Convex rows, undo and redo, and saved snapshot
 
 ![Annotating on someone's screen share during a call](../../assets/articles/convex-meetings/screen-share-annotate.gif)
 
+<figcaption>Drawing on someone's screen share during a call.</figcaption>
+
 ![Drawing on the whiteboard during a call](../../assets/articles/convex-meetings/whiteboard-drawing.gif)
+
+<figcaption>Drawing on the whiteboard during a call.</figcaption>
 
 ## Recaps
 
 _Summary, transcript in Convex storage, recordings in R2, and when each person joined and left._
 
 ![A meeting recap: the summary, the chat and the transcript](../../assets/articles/convex-meetings/recap-scroll.gif)
+
+<figcaption>A recap with the summary, the chat and the transcript.</figcaption>
 
 ## Guests, roles and access
 
@@ -186,11 +212,19 @@ You can bring your own AI agent into a call, as long as it can use a browser. It
 
 ![An AI agent joining the call, shown in the People list](../../assets/articles/convex-meetings/ai-agent-joins.png)
 
+<figcaption>An AI agent joining, shown in the People list.</figcaption>
+
 ![The AI agent inside the call](../../assets/articles/convex-meetings/ai-agent-in-call.png)
+
+<figcaption>The AI agent in the call.</figcaption>
+
+![The AI agent's own chat after it joined the call](../../assets/articles/convex-meetings/ai-agent-chat.png)
+
+<figcaption>The AI agent's own chat after it joined.</figcaption>
 
 ![The meeting chat with the AI agent's reply](../../assets/articles/convex-meetings/ai-agent-meeting-chat.png)
 
-![The AI agent's own chat after it joined the call](../../assets/articles/convex-meetings/ai-agent-chat.png)
+<figcaption>The AI agent answering in the meeting chat.</figcaption>
 
 ## Wrapping up
 
