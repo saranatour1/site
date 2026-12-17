@@ -34,7 +34,7 @@ It also has public rooms, if you want to run a public conference or something li
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">Meetings should feel snappy, almost as if they were local.<br><br>I built this neat Meetings website on top of convex + cloudflare + Tanstack start to make that happen, because I deserve better mhm-mhm. <br><br>Oh And you can add your humans to meetings https://t.co/4HvvjwVRGS</p>&mdash; Sara (@_sarant) <a href="https://x.com/_sarant/status/2123140463494398403?ref_src=twsrc%5Etfw">November 18, 2026</a></blockquote>
 
-## The stack
+## The nifty works
 
 | Part | What runs it |
 | --- | --- |
@@ -43,6 +43,57 @@ It also has public rooms, if you want to run a public conference or something li
 | Audio and video | Cloudflare RealtimeKit |
 
 _Convex owns every meeting, chat and recap; RealtimeKit only carries the call._
+
+### Passkeys after Google or GitHub
+
+You sign in with Google or GitHub, then confirm with a passkey every time. Convex Auth has no step-up sign-in, so we drive Convex's passkey component directly: your first visit registers a passkey, and every visit after that checks it before any page loads.
+
+_Diagram goes here: Google or GitHub sign-in, then the passkey step, then the app._
+
+### Links made on the fly
+
+Every invite, join and guest link carries a random secret, and Convex stores only its SHA-256 hash, so the database alone can't open anything. Meetings get a short code like abc-defg-hij, and a host can give a meeting a new link at any time without breaking old invites or recaps.
+
+_GIF goes here: making an invite link and opening it._
+
+### Links that expire
+
+Each secret has its own lifetime:
+
+- **Email invites to an org:** 7 days, and they work once.
+- **Org invite links:** 1, 7 or 30 days, with an optional use limit.
+- **Guest passes:** 30 days.
+- **A ring nobody answers:** turns into a missed call after 30 seconds.
+
+_Chart goes here: how long each kind of link lives._
+
+### Workpool for the slow jobs
+
+Three workpools keep slow work off the request:
+
+- **Email:** 2 at a time and never retried, because Cloudflare's email API has no idempotency key, so a retry could send twice.
+- **Moderation:** 10 at a time, up to 4 tries with backoff.
+- **Avatars:** 5 at a time, retried.
+
+_Diagram goes here: a request queues a job, the workpool runs it, and the result lands back in Convex._
+
+### Rate limiter
+
+Convex's rate limiter component guards anything people could spam: chat, reactions, joins, invites, rings and drawing strokes. Most limits are token buckets, so short bursts are fine. Creating meetings is a fixed window of 10 a day per person.
+
+_Chart goes here: the limits side by side._
+
+### Convex in the real-time part
+
+RealtimeKit carries the audio and video, and Convex keeps everything else live. RealtimeKit's webhook writes one row per connected device, so who's in the call is a Convex query that updates by itself. Chat, the live transcript, drawings on screen shares and agents' presence are Convex rows too. When the last person leaves, Convex waits two minutes, then ends the meeting.
+
+_GIF goes here: someone joins, and the people list updates on another screen._
+
+### Inside and outside the auth wall
+
+The landing page and public rooms render on the server and need no sign-in, so link previews, search engines and agents can read them. Invite, join and guest links open without an account too. Everything else sits behind sign-in and the passkey step, and Convex checks every call, not just the page.
+
+_Diagram goes here: which pages are public and which need sign-in._
 
 ## Scheduling across time zones
 
