@@ -83,7 +83,7 @@ I use three workpools so slow jobs don’t hold up the request:
 
 ### Emails through Cloudflare
 
-Emails go out through my own Convex component, [@sarant/cloudflare-email-component](https://www.npmjs.com/package/@sarant/cloudflare-email-component), which sends them with Cloudflare’s Email Sending API. It runs on the email workpool, so sending never holds up the request. To use it, you need a Cloudflare account ID, an API token with the Email Sending: Edit permission, and a from address on a domain you’ve added to Cloudflare. Invite emails stop at 2,700 a month, to stay inside Cloudflare’s free usage.
+Emails go out through my own Convex component, [@sarant/cloudflare-email-component](https://www.npmjs.com/package/@sarant/cloudflare-email-component), which sends them with Cloudflare’s Email Sending API. It runs on the email workpool, so sending never holds up the request. To use it, you need a Cloudflare account ID, an API token with the Email Sending: Edit permission, and a from address on a domain you’ve added to Cloudflare.
 
 ![A guest invite email with a join link and the calendar file](../../assets/articles/convex-meetings/invite-email.png)
 
@@ -95,7 +95,7 @@ Emails go out through my own Convex component, [@sarant/cloudflare-email-compone
 
 ### Rate limiter
 
-Convex's rate limiter component guards anything people could spam: chat, reactions, joins, invites, rings and drawing strokes. Most limits are token buckets, so short bursts are fine. Creating meetings is a fixed window of 10 a day per person.
+Convex's [rate limiter component](https://www.convex.dev/components/rate-limiter) guards anything people could spam: chat, reactions, joins, invites, rings and drawing strokes. Most limits are token buckets, so short bursts are fine. Creating meetings is a fixed window of 10 a day per person.
 
 ![The rate limits per minute, per hour and per day, side by side](../../assets/articles/convex-meetings/rate-limits.png)
 
