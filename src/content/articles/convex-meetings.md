@@ -80,7 +80,7 @@ You sign in with Google or GitHub, then confirm with a passkey every time. Conve
 
 Every invite, join and guest link carries a random secret, and Convex stores only its SHA-256 hash, so the database alone can't open anything. Meetings get a short code like abc-defg-hij, and a host can give a meeting a new link at any time without breaking old invites or recaps.
 
-_GIF goes here: making an invite link and opening it._
+![Pressing Start now makes a new meeting with its own code and a Copy link button](../../assets/articles/convex-meetings/link-creation.gif)
 
 ### Links that expire
 
