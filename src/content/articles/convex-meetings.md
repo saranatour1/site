@@ -145,6 +145,8 @@ _RealtimeKit presets, the webhook that tracks who is in the call, ringing a team
 
 _Excalidraw-style marks synced as Convex rows, undo and redo, and saved snapshots on the recap._
 
+![Annotating on someone's screen share during a call](../../assets/articles/convex-meetings/screen-share-annotate.gif)
+
 ![Drawing on the Excalidraw whiteboard during a call](../../assets/articles/convex-meetings/whiteboard-drawing.gif)
 
 ## Recaps
