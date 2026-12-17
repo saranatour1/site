@@ -157,6 +157,12 @@ _Rooms anyone can enter, the waiting room, slow mode, and Jev checks through the
 
 _Agents like Claude join through a guest link as watchers, read the live transcript and chat, and show up with their app icon._
 
+![An AI agent joining the call, shown in the People list](../../assets/articles/convex-meetings/ai-agent-joins.png)
+
+![The AI agent inside the call](../../assets/articles/convex-meetings/ai-agent-in-call.png)
+
+![The AI agent's own chat after it joined the call](../../assets/articles/convex-meetings/ai-agent-chat.png)
+
 ## Wrapping up
 
 _Takeaway, links to convex-meetings.stream and the GitHub repo, and a question for replies._
