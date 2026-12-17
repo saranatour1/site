@@ -110,6 +110,12 @@ What that looks like for the person:
 - **Find a time:** each person's row uses their own zone. If their profile zone and the zone their browser last reported don't match, the row says "Time zone not confirmed", and tapping it shows what your time would be for them in each zone.
 - **Repeating meetings:** if a slot moves on someone's clock between one week and the next, like after a daylight saving change, Find a time lists who it changes for.
 
+![Scheduling a meeting with two time zones side by side](../../assets/articles/convex-meetings/scheduling-two-time-zones.gif)
+
+You can also change the meeting's settings before it even starts: whether it repeats, the kind of call, the transcript and summary, Protected, slow mode in chat, and Private.
+
+![The meeting's settings in the schedule form](../../assets/articles/convex-meetings/meeting-settings.png)
+
 ### How we know the time is right
 
 Every meeting time is saved as an exact moment in UTC plus the meeting's time zone name, like Asia/Hebron. No one, person or agent, does the offset math by hand.
