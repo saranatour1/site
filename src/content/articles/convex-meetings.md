@@ -16,7 +16,7 @@ Here's how we did it.
 
 ## What Convex Meetings is
 
-Convex Meetings is a conference app built on top of Convex and Cloudflare’s RealtimeKit API. Convex runs the backend, and Cloudflare carries the audio and video, so calls stay snappy. It almost feels like you’re in the same room as the person you’re talking to.
+Convex Meetings is a conference app built on top of Convex and Cloudflare’s RealtimeKit API. Convex runs the backend, and Cloudflare carries the audio and video, so calls stay snappy.
 
 It also reads the user agent to tell which AI is trying to join your meeting.
 
@@ -66,7 +66,7 @@ Every invite, join and guest link carries a random secret, and Convex stores onl
 
 ### Workpool for the slow jobs
 
-Three workpools keep slow work off the request:
+I use three workpools so slow jobs don’t hold up the request:
 
 - **Email:** 2 at a time and never retried, because Cloudflare's email API has no idempotency key, so a retry could send twice.
 - **Moderation:** 10 at a time, up to 4 tries with backoff.
@@ -108,9 +108,9 @@ The landing page and public rooms render on the server and need no sign-in, so l
 
 AI agents are really bad at anything to do with time. Ask one to work out a meeting time across time zones, and it tends to overcomplicate it.
 
-Luxon is a package I've used for a really long time, because I don't want to deal with converting dates and times myself. It does the math for me, and it's built on Intl, which is already native to the browser: Intl.DateTimeFormat and Intl.RelativeTimeFormat.
+Luxon is a package I've used for a really long time, because I don't want to deal with converting dates and times myself. It does the math for me, and it's built on Intl, which is already native to the browser.
 
-Luxon does the math: on the Convex side it checks that a time zone is a real IANA zone, turns a meeting's time in its own zone into an exact moment, works out repeating meetings, and writes the times in calendar invites and emails. Intl handles the display in the browser: it reads your time zone from the browser, and the calendar formats every time with Intl.DateTimeFormat, so you get a 12- or 24-hour clock depending on your locale.
+On the Convex side, Luxon checks that a time zone is a real IANA zone, turns a meeting's time in its own zone into an exact moment, works out repeating meetings, and writes the times in calendar invites and emails. Intl handles the display in the browser: it reads your time zone from the browser, and the calendar formats every time with Intl.DateTimeFormat, so you get a 12- or 24-hour clock depending on your locale.
 
 What you see:
 
@@ -135,7 +135,7 @@ You can also change the settings before the meeting even starts: who can join, w
 
 ### How we know the time is right
 
-Every meeting time is saved as an exact moment in UTC plus the meeting's time zone name, like Asia/Hebron. No one, person or agent, does the offset math by hand.
+Every meeting time is saved as an exact moment in UTC plus the meeting's time zone name, like Europe/Berlin. No one, person or agent, does the offset math by hand.
 
 - **Checks in Convex:** it turns away an unknown time zone, a start that isn't HH:mm, a meeting shorter than 5 minutes or longer than 12 hours, and one that runs past midnight.
 - **Agents send a local time:** the schedule tool takes a local time like 2026-11-20T15:00 and a time zone, and Luxon does the rest. If Luxon can't read the time, the agent gets the reason back and can try again.
@@ -154,11 +154,13 @@ _RealtimeKit presets, the webhook that tracks who is in the call, ringing a team
 
 ## Drawing on screen shares
 
-_Excalidraw-style marks synced as Convex rows, undo and redo, and saved snapshots on the recap._
+_Sharing screens, annotating on screens:_
 
 ![Annotating on someone's screen share during a call](../../assets/articles/convex-meetings/screen-share-annotate.gif)
 
 <figcaption>Drawing on someone's screen share during a call.</figcaption>
+
+Excali draw plugin:
 
 ![Drawing on the whiteboard during a call](../../assets/articles/convex-meetings/whiteboard-drawing.gif)
 
@@ -166,7 +168,7 @@ _Excalidraw-style marks synced as Convex rows, undo and redo, and saved snapshot
 
 ## Recaps
 
-_Summary, transcript in Convex storage, recordings in R2, and when each person joined and left._
+_End of call, you get a Recap that contains a summary and a transcript:_
 
 ![A meeting recap: the summary, the chat and the transcript](../../assets/articles/convex-meetings/recap-scroll.gif)
 
@@ -174,27 +176,29 @@ _Summary, transcript in Convex storage, recordings in R2, and when each person j
 
 ## Public rooms and moderation
 
-_Rooms anyone can enter, the waiting room, slow mode, and Jev checks through the Convex AI Gateway with strikes and bans._
+_Public rooms, under moderation:_
 
 ![Public rooms: a room called Quiet study hall with a waiting room and one message every 30 seconds](../../assets/articles/convex-meetings/public-rooms.png)
+
+<figcaption>A public room with a waiting room and slow mode.</figcaption>
 
 ## AI agents in calls
 
 _Agents like Claude join through a guest link as watchers, read the live transcript and chat, and show up with their app icon._
 
-You can bring your own AI agent into a call, as long as it can use a browser, here’s what it looks like:
+You can bring your own AI agent into a call, as long as it can use a browser. Here’s what it looks like:
 
 ![The AI agent inside the call](../../assets/articles/convex-meetings/ai-agent-in-call.png)
 
 <figcaption>The AI agent in the call.</figcaption>
 
-And Asking it to tell me what it sees results in this:
+And asking it to tell me what it sees results in this:
 
 ![The AI agent's own chat after it joined the call](../../assets/articles/convex-meetings/ai-agent-chat.png)
 
 <figcaption>The AI agent's own chat after it joined.</figcaption>
 
-here’s grok bot answering messages inside my chat room:
+Here’s the Grok bot answering messages inside my chat room:
 
 ![The meeting chat with the AI agent's reply](../../assets/articles/convex-meetings/ai-agent-meeting-chat.png)
 
@@ -202,12 +206,8 @@ here’s grok bot answering messages inside my chat room:
 
 ## Wrapping up
 
-So what did we learn from this project? Mostly that you can do pretty much anything with Convex, as long as you know how to glue things together.
+This was a new thing for me. It’s something I really wanted to use, and I’ve been using it for the past month. It’s been going great, for me at least.
 
-- **Convex components:** the workpool, the rate limiter, R2, the aggregate, and the Cloudflare email component I released.
-- **Sign-in:** Convex Auth 2.0 handles it.
-- **Calls:** using Cloudflare’s RealtimeKit with Convex was easy, and the app feels smooth.
-- **Browser built-ins:** Intl.DateTimeFormat for times, and the user agent to tell AI agents apart from the people using the app. Simple things go a long way.
-- **Moderation:** Jev checks chat messages, the names of guests and people let in, video frames someone reports, and recap summaries in public rooms, because people love to put their own weird things into chats and names, and who knows, this might get abused.
+Would I recommend this setup to anyone? Definitely. RealtimeKit genuinely lets you do whatever you want inside the browser, and you can use it outside the browser too. I’ve tried it with Swift, Electron and Tauri (the Rust one). Electron and Tauri work well, but Swift can be a little tricky.
 
 You’re welcome to try it out at [convex-meetings.stream](https://convex-meetings.stream). Better yet, [fork it on GitHub](https://github.com/saranatour1/convex-meetings) and make it your own.
