@@ -1,7 +1,7 @@
 ---
 title: "Building a Meetings app on top of Convex and Cloudflare"
 description: How I built Convex Meetings, an open-source video meetings app, on Convex and Cloudflare RealtimeKit.
-pubDate: 2026-12-14
+pubDate: 2026-12-17
 tags: [Convex, Cloudflare, RealtimeKit, AI agents, video calls, open source]
 ogIcon: ../../assets/articles/convex-meetings/logo.png
 draft: false
