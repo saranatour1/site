@@ -24,7 +24,13 @@ Here's how we did it.
 
 ## What Convex Meetings is
 
-_A short tour: schedule across time zones, call in the browser, keep the recap, bring people in. Screenshots of the home page, the calendar and a call fit here._
+Convex Meetings is a conference app built on top of Convex and Cloudflare's RealtimeKit API. Convex does most of the heavy lifting, and Cloudflare handles the networking, so the app is more robust and snappy. It almost feels like you're in the same room as the person you're trying to reach.
+
+The cherry on top: we use the user agent to identify which AI is trying to join your meeting.
+
+Each person can create 10 meetings a day, because this is mostly a personal project. If you fork it and build on it, it should just work for you, without the hassle and the problems.
+
+It also has public rooms, if you want to run a public conference or something like that.
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">Meetings should feel snappy, almost as if they were local.<br><br>I built this neat Meetings website on top of convex + cloudflare + Tanstack start to make that happen, because I deserve better mhm-mhm. <br><br>Oh And you can add your humans to meetings https://t.co/4HvvjwVRGS</p>&mdash; Sara (@_sarant) <a href="https://x.com/_sarant/status/2123140463494398403?ref_src=twsrc%5Etfw">November 18, 2026</a></blockquote>
 
