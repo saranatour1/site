@@ -1,8 +1,9 @@
 ---
 title: "Building a Meetings app on top of Convex and Cloudflare"
-description: How I built Convex Meetings, an open-source meetings app on Convex and Cloudflare RealtimeKit.
+description: How I built Convex Meetings, an open-source video meetings app, on Convex and Cloudflare RealtimeKit.
 pubDate: 2026-12-14
-tags: [Convex, Cloudflare, RealtimeKit, AI agents]
+tags: [Convex, Cloudflare, RealtimeKit, AI agents, video calls, open source]
+ogIcon: ../../assets/articles/convex-meetings/logo.png
 draft: false
 ---
 
@@ -164,7 +165,7 @@ _Sharing screens, annotating on screens:_
 
 <figcaption>Drawing on someone's screen share during a call.</figcaption>
 
-Excali draw plugin:
+Excalidraw plugin:
 
 ![Drawing on the whiteboard during a call](../../assets/articles/convex-meetings/whiteboard-drawing.gif)
 
