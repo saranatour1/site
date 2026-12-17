@@ -28,6 +28,10 @@ It also has public rooms, if you want to run a public conference or something li
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">I am not too good at vague posting, but I gave @convex swift a quick go <br><br>not too bad! <br><br>release notes -&gt; https://t.co/TGXAcw4q25 https://t.co/sA2nJZ3JGP</p>&mdash; Sara (@_sarant) <a href="https://x.com/_sarant/status/2129287350618619944?ref_src=twsrc%5Etfw">December 5, 2026</a></blockquote>
 
+![The calendar with a new meeting on Tuesday](../../assets/articles/convex-meetings/calendar-week-view.png)
+
+<figcaption>The week view with a new meeting open, its link ready to share.</figcaption>
+
 ## The nifty works
 
 | Part | What runs it |
