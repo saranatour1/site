@@ -18,21 +18,32 @@ const more = articles.filter((other) => other.id !== article.id).slice(0, 3);
 ---
 
 <ArticleLayout article={article} more={more}>
-  <header class="flex flex-col gap-5 border-b border-black-1/10 pb-8">
-    <span class="self-start rounded-full bg-blue-1/12 px-3 py-1 text-[13px] text-[#14564e]">{tags[0] ?? "Writing"}</span>
+  {/* Laid out like a long-form post: a cover band, a big bold title, then a post-style author row. */}
+  <header class="flex flex-col gap-5 border-b border-black-1/10 pb-6">
+    <div class="article-cover flex aspect-[5/2] items-end rounded-2xl border border-black-1/10 p-5 max-sm:aspect-[2/1] max-sm:p-4">
+      <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+        {(tags.length ? tags : ["Writing"]).map((tag) => (
+          <li class="rounded-full bg-white-1/85 px-3 py-1 text-[13px] text-[#14564e] ring-1 ring-black-1/10">{tag}</li>
+        ))}
+      </ul>
+    </div>
     {/* Same transition names as the list rows, so the title and description glide into place. */}
-    <h1 class="text-[60px] leading-[1.05] tracking-tight max-sm:text-4xl" transition:name={`article-title-${article.id}`}>{title}</h1>
-    <p class="text-xl leading-normal text-[#4a4843] max-sm:text-lg" transition:name={`article-description-${article.id}`}>{description}</p>
-    <div class="mt-2 flex items-center gap-3">
-      <Image src={avatar} alt="" width={40} height={40} densities={[1, 2]} class="size-10 rounded-full ring-1 ring-black-1/10" />
-      <div class="flex flex-col gap-0.5">
-        <span>Sara</span>
-        <ArticleMeta article={article} class="text-sm" />
+    <h1 class="mt-1 text-[40px] font-extrabold leading-[1.15] tracking-tight max-sm:text-[31px]" transition:name={`article-title-${article.id}`}>{title}</h1>
+    <div class="flex items-center gap-3">
+      <Image src={avatar} alt="" width={40} height={40} densities={[1, 2]} class="size-10 shrink-0 rounded-full ring-1 ring-black-1/10" />
+      <div class="flex min-w-0 flex-col">
+        <p class="m-0 flex flex-wrap items-baseline gap-x-1.5 text-[15px] leading-snug">
+          <span class="font-bold">Sara Natour</span>
+          <span class="text-[#6b6860]">@_sarant</span>
+        </p>
+        <ArticleMeta article={article} class="text-[15px]" />
       </div>
     </div>
+    <p class="m-0 text-[19px] leading-relaxed text-[#4a4843] max-sm:text-lg" transition:name={`article-description-${article.id}`}>{description}</p>
   </header>
-  {/* wrap-anywhere: long bare URLs break onto the next line instead of widening the page on mobile. Code blocks still scroll. */}
-  <article class="prose prose-xl prose-neutral max-w-none pt-12 wrap-anywhere max-sm:prose-lgprose-headings:font-normal prose-headings:text-black-1 prose-a:text-blue-text prose-a:underline-offset-4 prose-blockquote:border-blue-1 prose-blockquote:font-normal prose-blockquote:text-black-1 prose-pre:rounded-2xl prose-pre:bg-black-1 prose-img:mx-auto prose-img:rounded-2xl prose-figcaption:text-center prose-figcaption:text-[#6b6860]">
+  {/* wrap-anywhere: long bare URLs break onto the next line instead of widening the page on mobile. Code blocks still scroll.
+      x-article (globals.css) sets the image, caption, heading and post-embed details. */}
+  <article class="x-article prose prose-lg prose-neutral max-w-none pt-8 wrap-anywhere prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:text-black-1 prose-a:text-blue-text prose-a:underline-offset-4 prose-blockquote:border-blue-1 prose-blockquote:font-normal prose-blockquote:text-black-1 prose-pre:rounded-2xl prose-pre:bg-black-1 prose-img:w-full prose-img:rounded-2xl prose-figcaption:text-center prose-figcaption:text-[#6b6860]">
     <Content />
   </article>
 </ArticleLayout>

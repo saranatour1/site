@@ -67,7 +67,8 @@ const jsonLd = [
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   </Fragment>
   <div class="flex w-full max-w-280 flex-wrap items-start gap-x-16 gap-y-12 pt-8">
-    <main class="flex min-w-0 max-w-170 flex-[999_1_560px] flex-col">
+    {/* One reading column about 600px wide, in a system sans-serif; the sidebar keeps the site's own font. */}
+    <main class="flex min-w-0 max-w-150 flex-[999_1_560px] flex-col font-article">
       <slot />
     </main>
     <ArticleSidebar more={more} />
