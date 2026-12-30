@@ -1,0 +1,36 @@
+{
+  "cli_version": "0.11.3",
+  "checkpoint_id": "01MB4BW2XZ0Y2JAEFPE2ZSMPA9",
+  "strategy": "manual-commit",
+  "branch": "links-page",
+  "checkpoints_count": 19,
+  "files_touched": [
+    "astro.config.mjs",
+    "public/openapi.json",
+    "src/components/Footer.astro",
+    "src/llms.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 174,
+    "cache_creation_tokens": 219879,
+    "cache_read_tokens": 11515127,
+    "output_tokens": 45074,
+    "api_call_count": 60,
+    "subagent_tokens": {
+      "input_tokens": 18,
+      "cache_creation_tokens": 129897,
+      "cache_read_tokens": 921168,
+      "output_tokens": 15471,
+      "api_call_count": 9
+    }
+  }
+}
