@@ -1,0 +1,13 @@
+---
+import PillLink from "./PillLink.astro";
+import { socialLinks } from "../consts";
+---
+
+<div class="flex flex-wrap gap-2">
+  {socialLinks.map(({ url, icon: Icon, label }) => (
+    <PillLink href={label === "email" ? `mailto:${url}` : url} newTab>
+      <Icon />
+      {label}
+    </PillLink>
+  ))}
+</div>

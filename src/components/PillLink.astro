@@ -1,0 +1,18 @@
+---
+interface Props {
+  href: string;
+  newTab?: boolean;
+}
+const { href, newTab = false } = Astro.props;
+const opensSite = newTab && href.startsWith("http");
+---
+
+<a
+  href={href}
+  target={newTab ? "_blank" : undefined}
+  rel={newTab ? "noopener noreferrer" : undefined}
+  class="inline-flex min-h-11 items-center gap-2 rounded-full border border-blue-1 px-4.5 text-[15px] text-blue-1 hover:bg-blue-1/10"
+>
+  <slot />
+  {opensSite && <span class="sr-only">(opens {new URL(href).hostname.replace(/^www\./, "")} in a new tab)</span>}
+</a>

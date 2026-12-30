@@ -1,6 +1,7 @@
 import Email from "./components/Icons/Email.astro";
 import Github from "./components/Icons/Github.astro";
 import LinkedIn from "./components/Icons/LinkedIn.astro";
+import Reddit from "./components/Icons/Reddit.astro";
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 // Place any global data in this file.
 // You can import this data from anywhere in your site by using the `import` keyword.
@@ -20,6 +21,7 @@ export const socialLinks: SocialLink[] = [
   { url: import.meta.env.PUBLIC_EMAIL, icon: Email, label: "email" },
   { url: import.meta.env.PUBLIC_LINKEDIN, icon: LinkedIn, label: "linkedin" },
   { url: import.meta.env.PUBLIC_GITHUB, icon: Github, label: "github" },
+  { url: "https://www.reddit.com/user/_sarant/", icon: Reddit, label: "reddit" },
 ].filter((l) => l.url);
 
 export const skillSet = [
@@ -71,7 +73,7 @@ export const techStack: { title: string; items: [string, string, string?][] }[] 
     title: "Building with",
     items: [
       ["Convex", "convex.png"], ["Astro", "astro.svg"], ["Vite", "vite.svg"], ["Vite+", "viteplus.svg"], ["TanStack", "tanstack.svg"],
-      ["TypeScript", "typescript.svg"], ["shadcn UI", "shadcnui.svg"],
+      ["TypeScript", "typescript.svg"], ["Svelte", "svelte.svg"], ["Vue", "vuejs.svg"], ["Nuxt", "nuxt.svg"], ["shadcn UI", "shadcnui.svg"],
       ["Cloudflare", "cloudflare.svg"], ["Go", "go.svg", "learning"],
     ],
   },

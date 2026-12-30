@@ -30,10 +30,10 @@ Pinned on [GitHub](https://github.com/saranatour1):
 
 ## Tech Stack
 - Skills: TypeScript, React, Convex, Vite, TanStack, shadcn UI, VueJS, Svelte
-- Building with: Convex, Astro, Vite, TanStack, TypeScript, shadcn UI, Cloudflare; learning Go
+- Building with: Convex, Astro, Vite, TanStack, TypeScript, Svelte, Vue, Nuxt, shadcn UI, Cloudflare; learning Go
 - AI & agents: Claude Agent, Cursor, Grok Bot, Vapi, Firecrawl, AgentMail, Entire, OpenUsage
 - Workflow: VS Code, GitHub, Linear, Notion, Raycast, Superhuman, Databuddy
 
 ## Contact
 - Open to new projects, relocation, and well-developed opportunities.
-- Contact links (email, LinkedIn, GitHub) are on the [home page](https://saranatour.dev/).
+- Contact links (email, LinkedIn, GitHub, Reddit) are on the [home page](https://saranatour.dev/).

@@ -1,96 +1,16 @@
 ---
-import { Octokit } from "@octokit/core";
-
-interface ProjectType {
-  name: string;
-  description?: string | null;
-  url: string;
-}
-const query = `
-  query {
-    user(login: "saranatour1") {
-      pinnedItems(first: 6, types: REPOSITORY) {
-        nodes {
-          ... on Repository {
-            name
-            description
-            url
-          }
-        }
-      }
-    }
-  }
-`;
-
-// Mirrors the pinned repos on github.com/saranatour1 (Oct 2026); shown when the build has no GITHUB_TOKEN.
-const FALLBACK_PROJECTS: ProjectType[] = [
-  {
-    name: "ai-chat-bot-convex",
-    description: "AI chat app template using convex, next.js, ai!",
-    url: "https://github.com/saranatour1/ai-chat-bot-convex",
-  },
-  {
-    name: "agent-arena",
-    url: "https://github.com/saranatour1/agent-arena",
-  },
-  {
-    name: "Email-bro",
-    description: "All your Gmail inboxes in one place. An AI sorts each new email into Needs action, Goal, Info or Spam, so only what matters is on top.",
-    url: "https://github.com/saranatour1/Email-bro",
-  },
-  {
-    name: "Story-time",
-    description: "Personal scrap book/Journal",
-    url: "https://github.com/saranatour1/Story-time",
-  },
-  {
-    name: "Convex-Regions",
-    description: "Convex Regions, which one is closest?",
-    url: "https://github.com/saranatour1/Convex-Regions",
-  },
-];
-
-let pinnedItems: ProjectType[] = FALLBACK_PROJECTS;
-
-if (import.meta.env.GITHUB_TOKEN) {
-  try {
-    const octokit = new Octokit({
-      auth: import.meta.env.GITHUB_TOKEN,
-      // @octokit/request v9 has no `timeout` option; abort via signal so a
-      // hung connection can't stall the prerender
-      request: { signal: AbortSignal.timeout(10_000) },
-    });
-
-    const response = await octokit.graphql(query, {
-      baseUrl: "https://api.github.com",
-    });
-
-    pinnedItems = (response as any).user.pinnedItems.nodes;
-  } catch (error) {
-    console.warn(
-      "Failed to fetch pinned repos from GitHub, using fallback list:",
-      error instanceof Error ? error.message : error,
-    );
-  }
-} else {
-  console.warn("GITHUB_TOKEN is not set, using fallback project list");
-}
+import ChevronRight from "../Icons/ChevronRight.astro";
+import LinkCards from "../LinkCards.astro";
+import { featuredLinks } from "../../links";
 ---
 
 <section class="mt-4 w-full max-w-200">
-    <div class="rounded-2xl border border-blue-1 p-10 max-sm:px-4">
-      <h2 class="text-2xl">Cool things</h2>
-      <!-- CSS-only magnetic hover (anchor positioning); styles live in globals.css (.magnetic) -->
-      <!-- auto-rows-fr: every card shares the tallest card's height -->
-      <div class="magnetic mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
-        {pinnedItems.map((item) => (
-          <a href={item.url} class="magnetic-item relative block p-2">
-            <div class="rounded-2xl h-full p-5 flex flex-col gap-2 bg-white-1 border border-blue-1 relative z-20">
-              <h3 class="text-black font-bold tracking-wide">{item.name}</h3>
-              {item.description && <p class="text-zinc-600 text-sm line-clamp-3">{item.description}</p>}
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
+  <div class="rounded-2xl border border-blue-1 p-10 max-sm:px-4">
+    <h2 class="text-2xl">Cool things</h2>
+    <LinkCards links={featuredLinks} />
+    <a href="/links/" class="mt-3 inline-flex min-h-11 items-center gap-1 text-blue-1 underline underline-offset-4">
+      All links
+      <ChevronRight />
+    </a>
+  </div>
 </section>
