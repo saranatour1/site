@@ -27,7 +27,7 @@ const email = socialLinks.find(({ label }) => label === "email")?.url;
             <span class="flex min-w-0 flex-1 flex-col gap-1">
               <span class="leading-snug">{other.data.title}</span>
               <span class="text-[13px] text-[#6b6860]">
-                {other.data.pubDate.toLocaleDateString("en", { dateStyle: "medium" })} · {readingMinutes(other)} minute read
+                {other.data.pubDate.toLocaleDateString("en", { dateStyle: "medium" })} <span aria-hidden="true" class="mx-1 font-sans text-black-1/30">|</span> {readingMinutes(other)} minute read
               </span>
             </span>
             <ChevronRight class="shrink-0 text-[#6b6860]" />

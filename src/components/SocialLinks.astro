@@ -1,0 +1,18 @@
+---
+import { socialLinks } from "../consts";
+---
+
+<div class="flex flex-wrap gap-x-8 gap-y-2">
+  {socialLinks.map(({ url, icon: Icon, label }) => (
+    <a
+      href={label === "email" ? `mailto:${url}` : url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex min-h-11 items-center gap-2.5 text-black-1 transition-colors hover:text-blue-1"
+    >
+      <Icon />
+      {label}
+      {label !== "email" && <span class="sr-only">(opens in a new tab)</span>}
+    </a>
+  ))}
+</div>

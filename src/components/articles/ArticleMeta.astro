@@ -1,6 +1,6 @@
 ---
-// The "date • N minute read • share logos" line above an article's title,
-// on the article page and in the list.
+// The "date | N minute read | share logos" line above an article's title,
+// on the article page and in the list. The | is font-sans because the Recoleta demo font draws it as a DEMO box.
 import DevTo from "../Icons/DevTo.astro";
 import LinkedIn from "../Icons/LinkedIn.astro";
 import Medium from "../Icons/Medium.astro";
@@ -24,12 +24,12 @@ const platforms = {
 
 <p class:list={["m-0 flex flex-wrap items-center gap-2 text-[#6b6860]", className]}>
   <time datetime={pubDate.toISOString()}>{longDate(pubDate)}</time>
-  <span aria-hidden="true">•</span>
+  <span aria-hidden="true" class="font-sans text-black-1/30">|</span>
   <span>{readingMinutes(article)} minute read</span>
   {
     shared.length > 0 && (
       <>
-        <span aria-hidden="true">•</span>
+        <span aria-hidden="true" class="font-sans text-black-1/30">|</span>
         <span class="inline-flex items-center gap-0.5">
           {shared.map(({ platform, url }) => {
             const { name, Icon, size, class: iconClass } = platforms[platform];
