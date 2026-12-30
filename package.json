@@ -15,7 +15,6 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
     "@databuddy/sdk": "^3.5.3",
-    "@octokit/core": "^7.0.8",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "clsx": "^2.1.1",

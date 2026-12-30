@@ -36,6 +36,7 @@ const markdownPages = {
       // Search engines can crawl the .md twins too; a canonical header points them at the HTML page instead.
       const canonicalHeaders = [];
       const turndown = new TurndownService({ headingStyle: 'atx' }).remove(['svg', 'style', 'script']);
+      turndown.remove((node) => node.classList?.contains('sr-only'));
       // Every img is a decorative icon. A rule, because remove() loses to turndown's built-in img rule.
       turndown.addRule('noImages', { filter: 'img', replacement: () => '' });
       // Project cards wrap a whole heading in <a>; [### x](url) isn't valid markdown, ### [x](url) is.
