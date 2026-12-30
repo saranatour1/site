@@ -11,28 +11,31 @@ const { containerClassName, className, wobble = true } = Astro.props;
 <section
   data-wobble={wobble ? "" : undefined}
   class={cn(
-    "wobble mx-auto w-full h-auto border border-blue-1 gap-y-2 items-start relative rounded-2xl overflow-hidden",
+    "wobble mx-auto w-full h-auto gap-y-2 items-start relative rounded-2xl",
     containerClassName
   )}
 >
   <div class="relative h-full sm:mx-0 sm:rounded-2xl overflow-hidden">
-    <div class={cn("wobble-inner h-full px-4 py-20 sm:px-10", className)}>
+    <div class={cn("h-full px-4 py-20 sm:px-10", className)}>
       <slot />
     </div>
   </div>
 </section>
 
 <style is:global>
-  .wobble, .wobble-inner {
-    transform: translate3d(calc(var(--wx, 0) * 1px), calc(var(--wy, 0) * 1px), 0);
+  /* Only the border moves: translating the text's layer resamples it, which blurs it mid-transition. */
+  .wobble::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--color-blue-1);
+    border-radius: inherit;
+    pointer-events: none;
+    transform: translate(calc(var(--wx, 0) * 1px), calc(var(--wy, 0) * 1px));
     transition: transform 0.1s ease-out;
-    backface-visibility: hidden; /* avoids text blur on translate */
-  }
-  .wobble-inner {
-    transform: translate3d(calc(var(--wx, 0) * -1px), calc(var(--wy, 0) * -1px), 0);
   }
   @media (prefers-reduced-motion: reduce) {
-    .wobble, .wobble-inner { transform: none; }
+    .wobble::before { transform: none; }
   }
 </style>
 
