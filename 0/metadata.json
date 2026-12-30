@@ -1,0 +1,274 @@
+{
+  "cli_version": "0.11.3",
+  "checkpoint_id": "01MB4DYMS0GPM7FDKQAB6XV5BT",
+  "session_id": "36c5c78f-6724-491d-8a0a-f5ff19db24a1",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-30T21:33:29.685338Z",
+  "branch": "links-page",
+  "checkpoints_count": 11,
+  "save_step_count": 12,
+  "files_touched": [
+    "src/components/Icons/ArrowUpRight.astro",
+    "src/components/LinkCards.astro",
+    "src/components/PillLink.astro",
+    "src/components/SocialLinks.astro",
+    "src/components/SocialPills.astro",
+    "src/components/articles/ArticleMeta.astro",
+    "src/components/articles/ArticleSidebar.astro",
+    "src/components/sections/Contact.astro",
+    "src/pages/articles/index.astro",
+    "src/pages/index.astro",
+    "src/pages/links.astro"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-6",
+  "turn_id": "5c5b101a4937",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 264,
+    "cache_creation_tokens": 307743,
+    "cache_read_tokens": 20958335,
+    "output_tokens": 76028,
+    "api_call_count": 89,
+    "subagent_tokens": {
+      "input_tokens": 0,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "output_tokens": 0,
+      "api_call_count": 0
+    }
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "prompt-skill-claude-code-pstack:no-comments-2026-12-30T20:38:50.46974Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "pstack:no-comments"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "9b9bdc14bde0",
+      "timestamp": "2026-12-30T20:38:50.46974Z",
+      "native": {
+        "command": "/pstack:no-comments"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/pstack:no-comments",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "claude-skill-toolu_01Qqvp6i7dfgHCTwDzGMd3fZ",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "pr-description:pr-description"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "96ad2b671ac6",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 973,
+        "end": 974,
+        "entry_ids": [
+          "68601f4c-9303-4f66-9eef-488e39d434dc"
+        ],
+        "tool_use_id": "toolu_01Qqvp6i7dfgHCTwDzGMd3fZ"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01Qqvp6i7dfgHCTwDzGMd3fZ"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: pr-description:pr-description",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 30
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-12-30T21:33:29.518833Z",
+    "agent_lines": 0,
+    "agent_removed": 38,
+    "human_added": 2,
+    "human_modified": 24,
+    "human_removed": 0,
+    "total_committed": 18,
+    "total_lines_changed": 64,
+    "agent_percentage": 59.375,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    },
+    {
+      "checkpoint_number": 3,
+      "user_lines_added": 279,
+      "user_lines_removed": 0,
+      "agent_lines_added": 59,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84,
+        "CLAUDE.md": 5,
+        "skills/writing-plans/SKILL.md": 171
+      }
+    },
+    {
+      "checkpoint_number": 4,
+      "user_lines_added": 279,
+      "user_lines_removed": 0,
+      "agent_lines_added": 81,
+      "agent_lines_removed": 10,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84,
+        "CLAUDE.md": 5,
+        "skills/writing-plans/SKILL.md": 171
+      }
+    },
+    {
+      "checkpoint_number": 5,
+      "user_lines_added": 305,
+      "user_lines_removed": 17,
+      "agent_lines_added": 93,
+      "agent_lines_removed": 60,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84,
+        "CLAUDE.md": 5,
+        "skills/writing-plans/SKILL.md": 171,
+        "src/components/SocialPills.astro": 20,
+        "src/components/sections/Contact.astro": 4,
+        "src/pages/links.astro": 2
+      },
+      "user_removed_per_file": {
+        "src/components/sections/Contact.astro": 15,
+        "src/pages/links.astro": 2
+      }
+    },
+    {
+      "checkpoint_number": 6,
+      "user_lines_added": 279,
+      "user_lines_removed": 0,
+      "agent_lines_added": 93,
+      "agent_lines_removed": 51,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84,
+        "CLAUDE.md": 5,
+        "skills/writing-plans/SKILL.md": 171
+      }
+    },
+    {
+      "checkpoint_number": 7,
+      "user_lines_added": 279,
+      "user_lines_removed": 0,
+      "agent_lines_added": 106,
+      "agent_lines_removed": 52,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84,
+        "CLAUDE.md": 5,
+        "skills/writing-plans/SKILL.md": 171
+      }
+    },
+    {
+      "checkpoint_number": 8,
+      "user_lines_added": 279,
+      "user_lines_removed": 0,
+      "agent_lines_added": 111,
+      "agent_lines_removed": 57,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84,
+        "CLAUDE.md": 5,
+        "skills/writing-plans/SKILL.md": 171
+      }
+    },
+    {
+      "checkpoint_number": 9,
+      "user_lines_added": 279,
+      "user_lines_removed": 0,
+      "agent_lines_added": 98,
+      "agent_lines_removed": 59,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84,
+        "CLAUDE.md": 5,
+        "skills/writing-plans/SKILL.md": 171
+      }
+    },
+    {
+      "checkpoint_number": 10,
+      "user_lines_added": 279,
+      "user_lines_removed": 7,
+      "agent_lines_added": 105,
+      "agent_lines_removed": 59,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84,
+        "CLAUDE.md": 5,
+        "skills/writing-plans/SKILL.md": 171
+      },
+      "user_removed_per_file": {
+        "src/pages/links.astro": 7
+      }
+    },
+    {
+      "checkpoint_number": 11,
+      "user_lines_added": 279,
+      "user_lines_removed": 0,
+      "agent_lines_added": 98,
+      "agent_lines_removed": 59,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84,
+        "CLAUDE.md": 5,
+        "skills/writing-plans/SKILL.md": 171
+      }
+    },
+    {
+      "checkpoint_number": 12,
+      "user_lines_added": 279,
+      "user_lines_removed": 0,
+      "agent_lines_added": 99,
+      "agent_lines_removed": 60,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84,
+        "CLAUDE.md": 5,
+        "skills/writing-plans/SKILL.md": 171
+      }
+    },
+    {
+      "checkpoint_number": 13,
+      "user_lines_added": 279,
+      "user_lines_removed": 0,
+      "agent_lines_added": 101,
+      "agent_lines_removed": 62,
+      "user_added_per_file": {
+        ".claude/launch.json": 19,
+        ".claude/settings.json": 84,
+        "CLAUDE.md": 5,
+        "skills/writing-plans/SKILL.md": 171
+      }
+    }
+  ]
+}

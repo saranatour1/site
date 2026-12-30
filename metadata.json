@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.11.3",
+  "checkpoint_id": "01MB4DYMS0GPM7FDKQAB6XV5BT",
+  "strategy": "manual-commit",
+  "branch": "links-page",
+  "checkpoints_count": 11,
+  "files_touched": [
+    "src/components/Icons/ArrowUpRight.astro",
+    "src/components/LinkCards.astro",
+    "src/components/PillLink.astro",
+    "src/components/SocialLinks.astro",
+    "src/components/SocialPills.astro",
+    "src/components/articles/ArticleMeta.astro",
+    "src/components/articles/ArticleSidebar.astro",
+    "src/components/sections/Contact.astro",
+    "src/pages/articles/index.astro",
+    "src/pages/index.astro",
+    "src/pages/links.astro"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 264,
+    "cache_creation_tokens": 307743,
+    "cache_read_tokens": 20958335,
+    "output_tokens": 76028,
+    "api_call_count": 89,
+    "subagent_tokens": {
+      "input_tokens": 0,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "output_tokens": 0,
+      "api_call_count": 0
+    }
+  }
+}
