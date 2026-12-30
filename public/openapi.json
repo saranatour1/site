@@ -13,6 +13,12 @@
     "/services/": {
       "get": { "summary": "Services and what she is looking for", "responses": { "200": { "$ref": "#/components/responses/Page" } } }
     },
+    "/articles/": {
+      "get": { "summary": "All articles, newest first", "responses": { "200": { "$ref": "#/components/responses/Page" } } }
+    },
+    "/links/": {
+      "get": { "summary": "Websites, tools and games she made, with short descriptions", "responses": { "200": { "$ref": "#/components/responses/Page" } } }
+    },
     "/privacy/": {
       "get": { "summary": "Analytics and privacy policy", "responses": { "200": { "$ref": "#/components/responses/Page" } } }
     },

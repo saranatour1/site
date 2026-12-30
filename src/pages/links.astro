@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+import LinkCards from "../components/LinkCards.astro";
+import PageHeader from "../components/PageHeader.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import { linkGroups } from "../links";
+---
+
+<Layout
+  title="Links | Sara Natour"
+  description="Websites, tools and games made by Sara Natour, with a short description of each."
+>
+  <main class="w-full max-w-200 mx-auto flex flex-col gap-4">
+    <PageHeader title="Links">
+      <p class="max-w-110 text-lg leading-normal text-[#4a4843]">Websites and tools I made.</p>
+      <SocialLinks />
+    </PageHeader>
+
+    {
+      linkGroups.map(({ id, title, links, redirectDomains }) => (
+        <section aria-labelledby={id} class="rounded-2xl border border-blue-1 p-10 max-sm:px-5">
+          <h2 id={id} class="text-2xl">{title}</h2>
+          <LinkCards links={links} />
+          {redirectDomains && (
+            <p class="mt-4 text-sm leading-relaxed text-zinc-600">
+              Also mine: {redirectDomains.map((domain, i) => (
+                <Fragment>{i > 0 && (i === redirectDomains.length - 1 ? " and " : ", ")}<a href={`https://${domain}/`} class="text-blue-1 underline underline-offset-4">{domain}</a></Fragment>
+              ))}. They all lead back here.
+            </p>
+          )}
+        </section>
+      ))
+    }
+  </main>
+</Layout>

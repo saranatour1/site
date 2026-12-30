@@ -1,0 +1,11 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<header class="flex flex-col items-start gap-3 rounded-2xl border border-blue-1 px-10 py-18 max-sm:px-5 max-sm:py-12">
+  <h1 class="text-7xl leading-none tracking-tight max-sm:text-5xl">{title}</h1>
+  <slot />
+</header>

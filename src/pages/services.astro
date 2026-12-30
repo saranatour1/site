@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
 import Mail from "../components/Icons/Mail.astro";
 import { socialLinks } from "../consts";
 
@@ -11,13 +12,12 @@ const email = socialLinks.find((r) => r["label"]==="email");
   description="Remote full-stack development, testing, and AI agent integration for startups, mostly with TypeScript and Convex, plus Arduino and ESP electronics design."
 >
   <main class="w-full max-w-200 mx-auto flex flex-col gap-4">
-    <header class="flex flex-col items-center gap-4 rounded-2xl border border-blue-1 px-10 py-16 text-center max-sm:px-5 max-sm:py-12">
-      <p class="text-sm text-[#6b6860]">Latest update: Aug 16</p>
-      <h1 class="text-7xl leading-none tracking-tight max-sm:text-5xl">What I do</h1>
+    <PageHeader title="What I do">
       <p class="max-w-150 text-lg leading-relaxed text-[#4a4843]">
         I'm a software developer working remotely with clients and startups to shape up their software. I do testing, frontend, and backend development. I mostly work with <a href="https://www.convex.dev" target="_blank" rel="noopener noreferrer" class="text-blue-1 underline underline-offset-4">Convex</a>, but it's not my main thing of expertise. I also have strong experience in building and integrating AI Agents into products.
       </p>
-    </header>
+      <p class="text-sm text-[#6b6860]">Latest update: Aug 16</p>
+    </PageHeader>
 
     <section aria-labelledby="looking-for" class="flex flex-col gap-3 rounded-2xl border border-blue-1 p-10 max-sm:px-5">
       <h2 id="looking-for" class="text-2xl">Looking for</h2>
